@@ -1,0 +1,1491 @@
+{
+  "k1": 1.2,
+  "b": 0.75,
+  "chunks": [
+    {
+      "id": "notes.txt:0",
+      "doc_name": "notes.txt",
+      "doc_path": "../docs/notes.txt",
+      "position": 0,
+      "heading": null,
+      "content": "BM25 Ranking Notes\n\nBM25 scores documents using term frequency (TF) and inverse document frequency (IDF).\n\nDefault parameters are k1 = 1.2 and b = 0.75."
+    },
+    {
+      "id": "operations.txt:0",
+      "doc_name": "operations.txt",
+      "doc_path": "../docs/operations.txt",
+      "position": 0,
+      "heading": null,
+      "content": "Pinchain Operations and Ingestion Notes\n\nChunking uses a default target of 200 to 400 words per chunk with 10 to 15 percent word overlap so boundary sentences retain context.\n\nThe BM25 index is rebuilt from scratch during the offline ingest CLI command and saved to disk. Query requests never rebuild the index.\n\nPDF support will be added in Phase 6 using text extraction. Scanned image-only PDFs require OCR, which is out of scope for this prototype."
+    },
+    {
+      "id": "overview.md:0",
+      "doc_name": "overview.md",
+      "doc_path": "../docs/overview.md",
+      "position": 0,
+      "heading": "Pinchain Overview",
+      "content": "# Pinchain Overview\n\nPinchain is a local Retrieval-Augmented Generation (RAG) prototype.\nIt uses BM25 in Rust to retrieve relevant text chunks from local documents."
+    },
+    {
+      "id": "overview.md:1",
+      "doc_name": "overview.md",
+      "doc_path": "../docs/overview.md",
+      "position": 1,
+      "heading": "Architecture",
+      "content": "## Architecture\n\n- React frontend for asking questions and viewing streamed answers.\n- Go backend for validation, prompt building, and SSE streaming.\n- Rust service for document ingestion and BM25 search."
+    },
+    {
+      "id": "pipeline.md:0",
+      "doc_name": "pipeline.md",
+      "doc_path": "../docs/pipeline.md",
+      "position": 0,
+      "heading": "Go Backend Coordinator",
+      "content": "## Go Backend Coordinator\n\nThe Go backend acts as the HTTP API gateway. It validates incoming user questions, enforces character limits, queries the Rust retrieval service over HTTP JSON, and builds a compact prompt for the LLM."
+    },
+    {
+      "id": "pipeline.md:1",
+      "doc_name": "pipeline.md",
+      "doc_path": "../docs/pipeline.md",
+      "position": 1,
+      "heading": "Llama.cpp Inference",
+      "content": "## Llama.cpp Inference\n\nPinchain uses a Qwen model in the 3.5B to 4B parameter range served by llama.cpp in GGUF Q4 quantization. Keeping top-K between 3 and 5 chunks ensures the prompt fits comfortably inside the model context window."
+    },
+    {
+      "id": "pipeline.md:2",
+      "doc_name": "pipeline.md",
+      "doc_path": "../docs/pipeline.md",
+      "position": 2,
+      "heading": "SSE Streaming",
+      "content": "## SSE Streaming\n\nResponses are streamed token by token from llama.cpp through the Go backend to the React frontend using Server-Sent Events (SSE). If the client disconnects, Go cancels the upstream request context."
+    },
+    {
+      "id": "pipeline.md:3",
+      "doc_name": "pipeline.md",
+      "doc_path": "../docs/pipeline.md",
+      "position": 3,
+      "heading": "Grounding and Citations",
+      "content": "## Grounding and Citations\n\nRetrieved chunks are labeled [1], [2], and [3] in the prompt. The model must cite these bracketed labels and reply that the documents do not contain the answer when context is insufficient."
+    }
+  ],
+  "doc_lengths": [
+    25,
+    77,
+    24,
+    27,
+    36,
+    42,
+    34,
+    35
+  ],
+  "avgdl": 37.5,
+  "inverted_index": {
+    "0": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "1": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "10": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "15": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "2": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "200": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "3": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "400": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "4b": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "5": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "5b": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "6": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "75": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "a": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "acts": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "added": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "and": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 3
+      }
+    ],
+    "answer": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "answers": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "api": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "architecture": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "are": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "as": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "asking": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "augmented": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "b": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "backend": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "be": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "between": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "bm25": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "boundary": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "bracketed": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "building": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "builds": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "by": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "cancels": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "character": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "chunk": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "chunking": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "chunks": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "citations": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "cite": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "cli": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "client": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "comfortably": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "command": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "compact": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "contain": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "context": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "coordinator": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "cpp": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "default": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "disconnects": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "disk": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "do": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "document": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "during": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "enforces": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "ensures": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "events": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "extraction": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "fits": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "for": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "frequency": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      }
+    ],
+    "from": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "frontend": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "gateway": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "generation": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "gguf": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "go": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "grounding": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "http": [
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "idf": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "if": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "image": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "in": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "incoming": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "index": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      }
+    ],
+    "inference": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "ingest": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "ingestion": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "inside": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "insufficient": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "inverse": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "is": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "it": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "json": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "k": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "k1": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "keeping": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "labeled": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "labels": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "limits": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "llama": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "llm": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "local": [
+      {
+        "doc_id": 2,
+        "tf": 2
+      }
+    ],
+    "model": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "must": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "never": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "not": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "notes": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "ocr": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "of": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      }
+    ],
+    "offline": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "only": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "operations": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "out": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "over": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "overlap": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "overview": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "parameter": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "parameters": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "pdf": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "pdfs": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "per": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "percent": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "phase": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "pinchain": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "prompt": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "prototype": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "q4": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "quantization": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "queries": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "query": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "questions": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "qwen": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "rag": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "range": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "ranking": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "react": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "rebuild": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "rebuilt": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "relevant": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "reply": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "request": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "requests": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "require": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "responses": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "retain": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "retrieval": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "retrieve": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "retrieved": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "rust": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "saved": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "scanned": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "scope": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "scores": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "scratch": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "search": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "sent": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "sentences": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "served": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "server": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "service": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "so": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "sse": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "streamed": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "streaming": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "support": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "target": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "term": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "text": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "tf": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "that": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "the": [
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      },
+      {
+        "doc_id": 6,
+        "tf": 4
+      },
+      {
+        "doc_id": 7,
+        "tf": 4
+      }
+    ],
+    "these": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "this": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "through": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "to": [
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "token": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "top": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "upstream": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "user": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "uses": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "using": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "validates": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "validation": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "viewing": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "when": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "which": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "will": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "window": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "with": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "word": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "words": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+  BM25   Ranking   Notes
+
+
+BM25 scores documents using term frequency (TF) and inverse document frequency (IDF).
+
+
+Default parameters are k1 = 1.2 and b = 0.75.

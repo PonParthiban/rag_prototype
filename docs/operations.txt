@@ -1,0 +1,7 @@
+Pinchain Operations and Ingestion Notes
+
+Chunking uses a default target of 200 to 400 words per chunk with 10 to 15 percent word overlap so boundary sentences retain context.
+
+The BM25 index is rebuilt from scratch during the offline ingest CLI command and saved to disk. Query requests never rebuild the index.
+
+PDF support will be added in Phase 6 using text extraction. Scanned image-only PDFs require OCR, which is out of scope for this prototype.
