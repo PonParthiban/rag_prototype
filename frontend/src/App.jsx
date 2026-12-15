@@ -67,13 +67,13 @@ function buildExampleQuestions(documents) {
     examples.push('What are the default BM25 parameters k1 and b?');
   }
   if (names.has('pipeline.md')) {
-    examples.push('Which Qwen model quantization and top-K does Pinchain use?');
+    examples.push('Which Qwen model quantization and top-K does Ask Query use?');
   }
   if (names.has('operations.txt')) {
-    examples.push('What chunk size and overlap does Pinchain use, and are scanned PDFs supported?');
+    examples.push('What chunk size and overlap does Ask Query use, and are scanned PDFs supported?');
   }
   if (names.has('overview.md') && examples.length < 3) {
-    examples.push('What are the main components in Pinchain architecture?');
+    examples.push('What are the main components in the Ask Query architecture?');
   }
 
   for (const doc of documents) {
@@ -252,7 +252,7 @@ export default function App() {
               ? {
                   ...m,
                   status: 'error',
-                  error: err.message || 'Failed to connect to Pinchain backend',
+                  error: err.message || 'Failed to connect to Ask Query backend',
                 }
               : m
           )
@@ -326,7 +326,7 @@ export default function App() {
     <div className="shell">
       <header className="header">
         <div>
-          <h1>Pinchain</h1>
+          <h1>Ask Query</h1>
           <p className="subtitle">Local BM25 + Qwen 4B RAG Prototype</p>
         </div>
 

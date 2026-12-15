@@ -92,9 +92,13 @@ func Classify(question string) Intent {
 	}
 
 	core := make([]string, 0, len(words))
-	for _, w := range words {
-		if !fillerWords[w] {
-			core = append(core, w)
+	for i := 0; i < len(words); i++ {
+		if i+1 < len(words) && words[i] == "ask" && words[i+1] == "query" {
+			i++
+			continue
+		}
+		if !fillerWords[words[i]] {
+			core = append(core, words[i])
 		}
 	}
 	if len(core) == 0 {

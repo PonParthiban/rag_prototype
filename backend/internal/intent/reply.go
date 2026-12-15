@@ -13,7 +13,7 @@ func BuildReply(kind Intent, docs []retrieval.DocumentSummary, docsErr error) st
 	switch kind {
 	case Greeting:
 		var b strings.Builder
-		b.WriteString("Hello! I'm **Pinchain**, a local assistant that answers questions from your indexed documents with citations.\n\n")
+		b.WriteString("Hello! I'm **Ask Query**, a local assistant that answers questions from your indexed documents with citations.\n\n")
 		writeDocumentSection(&b, docs, docsErr)
 		examples := exampleQuestions(docs)
 		b.WriteString("\nTry asking:\n")
@@ -24,7 +24,7 @@ func BuildReply(kind Intent, docs []retrieval.DocumentSummary, docsErr error) st
 
 	case Capabilities, ListDocuments:
 		var b strings.Builder
-		b.WriteString("I answer questions strictly from your indexed documents and include inline citations like `[1]`.\n\n")
+		b.WriteString("I'm **Ask Query**. I answer questions strictly from your indexed documents and include inline citations like `[1]`.\n\n")
 		writeDocumentSection(&b, docs, docsErr)
 		return strings.TrimSpace(b.String())
 
@@ -73,11 +73,11 @@ func exampleQuestions(docs []retrieval.DocumentSummary) []string {
 		case "notes.txt":
 			add("What are the default BM25 parameters k1 and b?")
 		case "pipeline.md":
-			add("Which Qwen model quantization and top-K does Pinchain use?")
+			add("Which Qwen model quantization and top-K does Ask Query use?")
 		case "operations.txt":
-			add("What chunk size and overlap does Pinchain use?")
+			add("What chunk size and overlap does Ask Query use?")
 		case "overview.md":
-			add("What are the main components in the Pinchain architecture?")
+			add("What are the main components in the Ask Query architecture?")
 		default:
 			add(fmt.Sprintf("What key details are covered in %s?", doc.Name))
 		}

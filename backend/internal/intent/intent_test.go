@@ -13,6 +13,8 @@ func TestClassify(t *testing.T) {
 		{"hey there", Greeting},
 		{"yo bot", Greeting},
 		{"Good morning, Pinchain!", Greeting},
+		{"hello ask query", Greeting},
+		{"Good morning, Ask Query!", Greeting},
 		{"good afternoon", Greeting},
 		{"good evening", Greeting},
 
