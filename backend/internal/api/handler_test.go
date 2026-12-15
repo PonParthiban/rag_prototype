@@ -14,16 +14,22 @@ import (
 )
 
 type stubSearcher struct {
-	results []retrieval.SearchResult
-	docs    []retrieval.DocumentSummary
-	err     error
+	results      []retrieval.SearchResult
+	docs         []retrieval.DocumentSummary
+	err          error
+	docsErr      error
+	searchCalled bool
 }
 
 func (s *stubSearcher) Search(_ context.Context, _ string, _ int) ([]retrieval.SearchResult, error) {
+	s.searchCalled = true
 	return s.results, s.err
 }
 
 func (s *stubSearcher) Documents(_ context.Context) ([]retrieval.DocumentSummary, error) {
+	if s.docsErr != nil {
+		return nil, s.docsErr
+	}
 	return s.docs, s.err
 }
 
@@ -282,5 +288,95 @@ func TestDocumentsProxiesList(t *testing.T) {
 	}
 	if !strings.Contains(rec.Body.String(), `"name":"notes.txt"`) {
 		t.Fatalf("unexpected body: %s", rec.Body.String())
+	}
+}
+
+func TestAskIntentSkipsSearchAndLLM(t *testing.T) {
+	searcher := &stubSearcher{
+		docs: []retrieval.DocumentSummary{{Name: "notes.txt", Chunks: 1}},
+	}
+	llmStub := &stubGenerator{answer: "should not run"}
+	h := NewHandler(searcher, llmStub, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"hello"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if searcher.searchCalled || llmStub.called {
+		t.Fatalf("expected search and LLM to be skipped for Greeting (search=%v, llm=%v)", searcher.searchCalled, llmStub.called)
+	}
+
+	var resp AskResponse
+	if err := json.NewDecoder(rec.Body).Decode(&resp); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if !strings.Contains(resp.Answer, "notes.txt") || len(resp.Sources) != 0 {
+		t.Fatalf("unexpected greeting response: %+v", resp)
+	}
+}
+
+func TestAskIntentStillRepliesWhenRustUnreachable(t *testing.T) {
+	searcher := &stubSearcher{docsErr: errors.New("connection refused")}
+	llmStub := &stubGenerator{}
+	h := NewHandler(searcher, llmStub, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"hello"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 even when Rust /documents fails, got %d", rec.Code)
+	}
+	var resp AskResponse
+	_ = json.NewDecoder(rec.Body).Decode(&resp)
+	if !strings.Contains(resp.Answer, "unavailable right now") || len(resp.Sources) != 0 {
+		t.Fatalf("unexpected fallback reply: %+v", resp)
+	}
+}
+
+func TestAskStreamIntentEmitsTokenAndDone(t *testing.T) {
+	searcher := &stubSearcher{
+		docs: []retrieval.DocumentSummary{{Name: "overview.md", Chunks: 2}},
+	}
+	llmStub := &stubGenerator{}
+	h := NewHandler(searcher, llmStub, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask/stream", bytes.NewBufferString(`{"question":"what files do you have?"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+	if searcher.searchCalled || llmStub.called {
+		t.Fatal("expected search and LLM to be skipped on stream intent")
+	}
+	body := rec.Body.String()
+	if !strings.Contains(body, "event: token\n") || !strings.Contains(body, "overview.md") || !strings.Contains(body, "event: done\n") {
+		t.Fatalf("unexpected SSE body:\n%s", body)
+	}
+	if strings.Contains(body, "event: sources\n") {
+		t.Fatalf("did not expect sources event for canned SSE reply:\n%s", body)
+	}
+}
+
+func TestAskNormalPhraseWithGreetingPrefixUsesRAG(t *testing.T) {
+	searcher := &stubSearcher{
+		results: []retrieval.SearchResult{
+			{Score: 2.2, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a.md", Content: "Rust hello world"}},
+		},
+	}
+	llmStub := &stubGenerator{answer: "A Rust hello world program prints hello [1]."}
+	h := NewHandler(searcher, llmStub, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"hello world program in rust"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if !searcher.searchCalled || !llmStub.called {
+		t.Fatal("expected 'hello world program in rust' to run normal RAG")
 	}
 }

@@ -12,6 +12,7 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"pinchain/backend/internal/intent"
 	"pinchain/backend/internal/prompt"
 	"pinchain/backend/internal/retrieval"
 )
@@ -111,6 +112,21 @@ func (h *Handler) handleAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	kind := intent.Classify(question)
+	slog.Debug("classified question intent", "intent", kind.String())
+	if kind != intent.Normal {
+		reply, ok := h.buildIntentReply(r.Context(), kind)
+		if !ok {
+			return
+		}
+		writeJSON(w, http.StatusOK, AskResponse{
+			Question: question,
+			Answer:   reply,
+			Sources:  []Source{},
+		})
+		return
+	}
+
 	results, ok := h.retrieveFilteredChunks(w, r, question, topK)
 	if !ok {
 		return
@@ -153,25 +169,31 @@ func (h *Handler) handleAskStream(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	kind := intent.Classify(question)
+	slog.Debug("classified question intent", "intent", kind.String())
+	if kind != intent.Normal {
+		reply, ok := h.buildIntentReply(r.Context(), kind)
+		if !ok {
+			return
+		}
+		flusher, ok := prepareSSE(w)
+		if !ok {
+			return
+		}
+		_ = writeSSEEvent(w, flusher, "token", map[string]string{"token": reply})
+		_ = writeSSEEvent(w, flusher, "done", map[string]bool{"done": true})
+		return
+	}
+
 	results, ok := h.retrieveFilteredChunks(w, r, question, topK)
 	if !ok {
 		return
 	}
 
-	flusher, ok := w.(http.Flusher)
+	flusher, ok := prepareSSE(w)
 	if !ok {
-		writeJSON(w, http.StatusInternalServerError, ErrorResponse{Error: "streaming unsupported"})
 		return
 	}
-
-	// Clear the server-wide WriteTimeout for this SSE response; llmCtx bounds duration.
-	rc := http.NewResponseController(w)
-	_ = rc.SetWriteDeadline(time.Time{})
-
-	w.Header().Set("Content-Type", "text/event-stream")
-	w.Header().Set("Cache-Control", "no-cache")
-	w.Header().Set("Connection", "keep-alive")
-	w.WriteHeader(http.StatusOK)
 
 	sources := buildSources(results)
 	if err := writeSSEEvent(w, flusher, "sources", map[string]any{
@@ -216,6 +238,39 @@ func (h *Handler) handleAskStream(w http.ResponseWriter, r *http.Request) {
 	}
 
 	_ = writeSSEEvent(w, flusher, "done", map[string]bool{"done": true})
+}
+
+func (h *Handler) buildIntentReply(ctx context.Context, kind intent.Intent) (string, bool) {
+	if kind == intent.Thanks || kind == intent.Goodbye {
+		return intent.BuildReply(kind, nil, nil), true
+	}
+
+	docCtx, cancel := context.WithTimeout(ctx, RetrievalTimeout)
+	defer cancel()
+
+	docs, err := h.retriever.Documents(docCtx)
+	if errors.Is(ctx.Err(), context.Canceled) {
+		return "", false
+	}
+	return intent.BuildReply(kind, docs, err), true
+}
+
+func prepareSSE(w http.ResponseWriter) (http.Flusher, bool) {
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		writeJSON(w, http.StatusInternalServerError, ErrorResponse{Error: "streaming unsupported"})
+		return nil, false
+	}
+
+	// Clear the server-wide WriteTimeout for this SSE response; llmCtx bounds duration.
+	rc := http.NewResponseController(w)
+	_ = rc.SetWriteDeadline(time.Time{})
+
+	w.Header().Set("Content-Type", "text/event-stream")
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("Connection", "keep-alive")
+	w.WriteHeader(http.StatusOK)
+	return flusher, true
 }
 
 func (h *Handler) retrieveFilteredChunks(w http.ResponseWriter, r *http.Request, question string, topK int) ([]retrieval.SearchResult, bool) {
