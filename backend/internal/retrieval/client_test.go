@@ -77,3 +77,23 @@ func TestSearchTimeout(t *testing.T) {
 		t.Fatal("expected timeout error, got nil")
 	}
 }
+
+func TestDocumentsSuccess(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/documents" || r.Method != http.MethodGet {
+			t.Fatalf("unexpected request: %s %s", r.Method, r.URL.Path)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"documents":[{"name":"notes.txt","chunks":1}]}`))
+	}))
+	defer srv.Close()
+
+	client := NewClient(srv.URL, 2*time.Second)
+	docs, err := client.Documents(context.Background())
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+	if len(docs) != 1 || docs[0].Name != "notes.txt" || docs[0].Chunks != 1 {
+		t.Fatalf("unexpected documents: %+v", docs)
+	}
+}

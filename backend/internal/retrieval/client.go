@@ -28,6 +28,16 @@ type SearchResult struct {
 	Chunk Chunk   `json:"chunk"`
 }
 
+// DocumentSummary describes an indexed document and its chunk count.
+type DocumentSummary struct {
+	Name   string `json:"name"`
+	Chunks int    `json:"chunks"`
+}
+
+type documentsResponse struct {
+	Documents []DocumentSummary `json:"documents"`
+}
+
 type searchRequest struct {
 	Query string `json:"query"`
 	TopK  int    `json:"top_k"`
@@ -110,4 +120,32 @@ func (c *Client) Search(ctx context.Context, query string, topK int) ([]SearchRe
 		return nil, ctx.Err()
 	}
 	return parsed.Results, nil
+}
+
+// Documents fetches the indexed documents list from the Rust /documents endpoint.
+func (c *Client) Documents(ctx context.Context) ([]DocumentSummary, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+"/documents", nil)
+	if err != nil {
+		return nil, fmt.Errorf("build documents request: %w", err)
+	}
+
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("call retrieval service: %w", err)
+	}
+	defer resp.Body.Close()
+
+	limited := io.LimitReader(resp.Body, 1<<20)
+	if resp.StatusCode != http.StatusOK {
+		return nil, &UpstreamError{StatusCode: resp.StatusCode, Message: http.StatusText(resp.StatusCode)}
+	}
+
+	var parsed documentsResponse
+	if err := json.NewDecoder(limited).Decode(&parsed); err != nil {
+		return nil, fmt.Errorf("decode documents response: %w", err)
+	}
+	if parsed.Documents == nil {
+		return []DocumentSummary{}, nil
+	}
+	return parsed.Documents, nil
 }

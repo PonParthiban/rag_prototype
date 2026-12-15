@@ -40,7 +40,7 @@ pub fn chunk_document(doc: &Document, config: ChunkConfig) -> Vec<Chunk> {
 
     let sections = match doc.format {
         DocFormat::Markdown => split_markdown_sections(&doc.content),
-        DocFormat::Txt => vec![Section {
+        DocFormat::Txt | DocFormat::Pdf => vec![Section {
             heading: None,
             paragraphs: split_paragraphs(&doc.content),
         }],

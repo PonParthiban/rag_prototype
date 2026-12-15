@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"strings"
 	"time"
@@ -19,6 +20,8 @@ const (
 	MaxQuestionChars = 500
 	DefaultTopK      = 4
 	MaxTopK          = 10
+	MaxPromptChunks  = 3
+	DefaultMinScore  = 1.5
 	MaxRequestBytes  = 16 * 1024
 	RetrievalTimeout = 5 * time.Second
 	LLMTimeout       = 90 * time.Second
@@ -28,6 +31,7 @@ const (
 // Searcher decouples HTTP handlers from the concrete retrieval client for testing.
 type Searcher interface {
 	Search(ctx context.Context, query string, topK int) ([]retrieval.SearchResult, error)
+	Documents(ctx context.Context) ([]retrieval.DocumentSummary, error)
 }
 
 // Generator decouples HTTP handlers from the llama.cpp client for testing.
@@ -65,15 +69,21 @@ type ErrorResponse struct {
 type Handler struct {
 	retriever Searcher
 	llm       Generator
+	minScore  float64
 }
 
-func NewHandler(retriever Searcher, llm Generator) *Handler {
-	return &Handler{retriever: retriever, llm: llm}
+func NewHandler(retriever Searcher, llm Generator, minScore float64) *Handler {
+	return &Handler{
+		retriever: retriever,
+		llm:       llm,
+		minScore:  minScore,
+	}
 }
 
 func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", h.handleHealth)
+	mux.HandleFunc("GET /api/documents", h.handleDocuments)
 	mux.HandleFunc("POST /api/ask", h.handleAsk)
 	mux.HandleFunc("POST /api/ask/stream", h.handleAskStream)
 	return withCORS(mux)
@@ -83,13 +93,25 @@ func (h *Handler) handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
+func (h *Handler) handleDocuments(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), RetrievalTimeout)
+	defer cancel()
+
+	docs, err := h.retriever.Documents(ctx)
+	if err != nil {
+		handleUpstreamError(w, "retrieval service", err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"documents": docs})
+}
+
 func (h *Handler) handleAsk(w http.ResponseWriter, r *http.Request) {
 	question, topK, ok := parseAndValidateAsk(w, r)
 	if !ok {
 		return
 	}
 
-	results, ok := h.retrieveChunks(w, r, question, topK)
+	results, ok := h.retrieveFilteredChunks(w, r, question, topK)
 	if !ok {
 		return
 	}
@@ -99,7 +121,7 @@ func (h *Handler) handleAsk(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, AskResponse{
 			Question: question,
 			Answer:   NoContextAnswer,
-			Sources:  sources,
+			Sources:  []Source{},
 		})
 		return
 	}
@@ -112,6 +134,10 @@ func (h *Handler) handleAsk(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		handleUpstreamError(w, "llm service", err)
 		return
+	}
+
+	if isRefusal(answer) {
+		sources = []Source{}
 	}
 
 	writeJSON(w, http.StatusOK, AskResponse{
@@ -127,7 +153,7 @@ func (h *Handler) handleAskStream(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	results, ok := h.retrieveChunks(w, r, question, topK)
+	results, ok := h.retrieveFilteredChunks(w, r, question, topK)
 	if !ok {
 		return
 	}
@@ -165,7 +191,9 @@ func (h *Handler) handleAskStream(w http.ResponseWriter, r *http.Request) {
 	llmCtx, llmCancel := context.WithTimeout(r.Context(), LLMTimeout)
 	defer llmCancel()
 
+	var fullAnswer strings.Builder
 	err := h.llm.StreamChat(llmCtx, sysPrompt, userPrompt, func(token string) error {
+		fullAnswer.WriteString(token)
 		return writeSSEEvent(w, flusher, "token", map[string]string{"token": token})
 	})
 	if err != nil {
@@ -180,7 +208,47 @@ func (h *Handler) handleAskStream(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if isRefusal(fullAnswer.String()) {
+		_ = writeSSEEvent(w, flusher, "sources", map[string]any{
+			"question": question,
+			"sources":  []Source{},
+		})
+	}
+
 	_ = writeSSEEvent(w, flusher, "done", map[string]bool{"done": true})
+}
+
+func (h *Handler) retrieveFilteredChunks(w http.ResponseWriter, r *http.Request, question string, topK int) ([]retrieval.SearchResult, bool) {
+	retCtx, retCancel := context.WithTimeout(r.Context(), RetrievalTimeout)
+	defer retCancel()
+
+	results, err := h.retriever.Search(retCtx, question, topK)
+	if err != nil {
+		handleUpstreamError(w, "retrieval service", err)
+		return nil, false
+	}
+
+	kept := make([]retrieval.SearchResult, 0, min(len(results), MaxPromptChunks))
+	for _, res := range results {
+		pass := res.Score >= h.minScore
+		slog.Debug("retrieved chunk score",
+			"chunk_id", res.Chunk.ID,
+			"score", res.Score,
+			"min_score", h.minScore,
+			"kept", pass,
+		)
+		if pass && len(kept) < MaxPromptChunks {
+			kept = append(kept, res)
+		}
+	}
+
+	return kept, true
+}
+
+func isRefusal(answer string) bool {
+	lower := strings.ToLower(strings.TrimSpace(answer))
+	return strings.Contains(lower, "do not contain the answer") ||
+		strings.Contains(lower, "don't contain the answer")
 }
 
 func parseAndValidateAsk(w http.ResponseWriter, r *http.Request) (string, int, bool) {
@@ -223,18 +291,6 @@ func parseAndValidateAsk(w http.ResponseWriter, r *http.Request) (string, int, b
 	}
 
 	return question, topK, true
-}
-
-func (h *Handler) retrieveChunks(w http.ResponseWriter, r *http.Request, question string, topK int) ([]retrieval.SearchResult, bool) {
-	retCtx, retCancel := context.WithTimeout(r.Context(), RetrievalTimeout)
-	defer retCancel()
-
-	results, err := h.retriever.Search(retCtx, question, topK)
-	if err != nil {
-		handleUpstreamError(w, "retrieval service", err)
-		return nil, false
-	}
-	return results, true
 }
 
 func writeSSEEvent(w http.ResponseWriter, flusher http.Flusher, event string, payload any) error {

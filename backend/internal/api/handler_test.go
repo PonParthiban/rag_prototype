@@ -15,6 +15,7 @@ import (
 
 type stubSearcher struct {
 	results []retrieval.SearchResult
+	docs    []retrieval.DocumentSummary
 	err     error
 }
 
@@ -22,20 +23,27 @@ func (s *stubSearcher) Search(_ context.Context, _ string, _ int) ([]retrieval.S
 	return s.results, s.err
 }
 
+func (s *stubSearcher) Documents(_ context.Context) ([]retrieval.DocumentSummary, error) {
+	return s.docs, s.err
+}
+
 type stubGenerator struct {
 	answer       string
 	streamTokens []string
 	err          error
 	called       bool
+	lastUserPrompt string
 }
 
-func (g *stubGenerator) Generate(_ context.Context, _, _ string) (string, error) {
+func (g *stubGenerator) Generate(_ context.Context, _, userPrompt string) (string, error) {
 	g.called = true
+	g.lastUserPrompt = userPrompt
 	return g.answer, g.err
 }
 
-func (g *stubGenerator) StreamChat(_ context.Context, _, _ string, onToken func(string) error) error {
+func (g *stubGenerator) StreamChat(_ context.Context, _, userPrompt string, onToken func(string) error) error {
 	g.called = true
+	g.lastUserPrompt = userPrompt
 	for _, tok := range g.streamTokens {
 		if err := onToken(tok); err != nil {
 			return err
@@ -45,7 +53,7 @@ func (g *stubGenerator) StreamChat(_ context.Context, _, _ string, onToken func(
 }
 
 func TestAskValidation(t *testing.T) {
-	h := NewHandler(&stubSearcher{}, &stubGenerator{}).Routes()
+	h := NewHandler(&stubSearcher{}, &stubGenerator{}, DefaultMinScore).Routes()
 
 	cases := []struct {
 		name       string
@@ -71,26 +79,20 @@ func TestAskValidation(t *testing.T) {
 	}
 }
 
-func TestAskSuccessGeneratesGroundedAnswer(t *testing.T) {
+func TestAskSuccessGeneratesGroundedAnswerAndCapsAtThree(t *testing.T) {
 	heading := "Architecture"
 	llmStub := &stubGenerator{answer: "Go coordinates retrieval and LLM calls [1]."}
 	h := NewHandler(&stubSearcher{
 		results: []retrieval.SearchResult{
-			{
-				Score: 1.42,
-				Chunk: retrieval.Chunk{
-					ID:       "overview.md:1",
-					DocName:  "overview.md",
-					DocPath:  "../docs/overview.md",
-					Position: 1,
-					Heading:  &heading,
-					Content:  "Go backend calls Rust.",
-				},
-			},
+			{Score: 2.1, Chunk: retrieval.Chunk{ID: "c1", DocName: "a.md", Position: 0, Heading: &heading, Content: "Chunk 1"}},
+			{Score: 1.9, Chunk: retrieval.Chunk{ID: "c2", DocName: "a.md", Position: 1, Content: "Chunk 2"}},
+			{Score: 1.7, Chunk: retrieval.Chunk{ID: "c3", DocName: "a.md", Position: 2, Content: "Chunk 3"}},
+			{Score: 1.6, Chunk: retrieval.Chunk{ID: "c4", DocName: "a.md", Position: 3, Content: "Chunk 4"}},
+			{Score: 0.9, Chunk: retrieval.Chunk{ID: "c5", DocName: "a.md", Position: 4, Content: "Low score"}},
 		},
-	}, llmStub).Routes()
+	}, llmStub, DefaultMinScore).Routes()
 
-	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"What does Go do?"}`))
+	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"What does Go do?","top_k":5}`))
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 
@@ -105,17 +107,21 @@ func TestAskSuccessGeneratesGroundedAnswer(t *testing.T) {
 	if !llmStub.called {
 		t.Fatal("expected LLM generator to be called")
 	}
-	if resp.Answer != "Go coordinates retrieval and LLM calls [1]." {
-		t.Fatalf("unexpected answer: %q", resp.Answer)
+	if len(resp.Sources) != 3 {
+		t.Fatalf("expected 3 capped sources, got %d", len(resp.Sources))
 	}
-	if len(resp.Sources) != 1 || resp.Sources[0].Label != 1 || resp.Sources[0].ChunkID != "overview.md:1" {
-		t.Fatalf("unexpected sources: %+v", resp.Sources)
+	if strings.Contains(llmStub.lastUserPrompt, "Chunk 4") || strings.Contains(llmStub.lastUserPrompt, "Low score") {
+		t.Fatalf("prompt should cap at 3 chunks above threshold, got:\n%s", llmStub.lastUserPrompt)
 	}
 }
 
-func TestAskZeroResultsSkipsLLM(t *testing.T) {
+func TestAskBelowMinScoreSkipsLLMAndReturnsEmptySources(t *testing.T) {
 	llmStub := &stubGenerator{answer: "should not run"}
-	h := NewHandler(&stubSearcher{results: nil}, llmStub).Routes()
+	h := NewHandler(&stubSearcher{
+		results: []retrieval.SearchResult{
+			{Score: 1.2, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a.txt", Content: "weak match"}},
+		},
+	}, llmStub, 1.5).Routes()
 
 	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"Kubernetes?"}`))
 	rec := httptest.NewRecorder()
@@ -125,7 +131,7 @@ func TestAskZeroResultsSkipsLLM(t *testing.T) {
 		t.Fatalf("expected 200, got %d", rec.Code)
 	}
 	if llmStub.called {
-		t.Fatal("expected LLM not to be called when retrieval returns zero chunks")
+		t.Fatal("expected LLM not to be called when all chunks score below minScore")
 	}
 
 	var resp AskResponse
@@ -135,10 +141,34 @@ func TestAskZeroResultsSkipsLLM(t *testing.T) {
 	if resp.Answer != NoContextAnswer {
 		t.Fatalf("got %q, want %q", resp.Answer, NoContextAnswer)
 	}
+	if len(resp.Sources) != 0 {
+		t.Fatalf("expected empty sources on refusal, got %+v", resp.Sources)
+	}
+}
+
+func TestAskModelRefusalClearsSources(t *testing.T) {
+	llmStub := &stubGenerator{answer: "The provided documents do not contain the answer."}
+	h := NewHandler(&stubSearcher{
+		results: []retrieval.SearchResult{
+			{Score: 2.0, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a.txt", Content: "unrelated"}},
+		},
+	}, llmStub, 1.5).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"Capital of France?"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	var resp AskResponse
+	if err := json.NewDecoder(rec.Body).Decode(&resp); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if len(resp.Sources) != 0 {
+		t.Fatalf("expected empty sources when model refuses, got %+v", resp.Sources)
+	}
 }
 
 func TestAskMapsUpstreamErrors(t *testing.T) {
-	hTimeout := NewHandler(&stubSearcher{err: context.DeadlineExceeded}, &stubGenerator{}).Routes()
+	hTimeout := NewHandler(&stubSearcher{err: context.DeadlineExceeded}, &stubGenerator{}, DefaultMinScore).Routes()
 	req1 := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"bm25"}`))
 	rec1 := httptest.NewRecorder()
 	hTimeout.ServeHTTP(rec1, req1)
@@ -147,8 +177,8 @@ func TestAskMapsUpstreamErrors(t *testing.T) {
 	}
 
 	hLLMDown := NewHandler(&stubSearcher{
-		results: []retrieval.SearchResult{{Score: 1.0, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a", Content: "x"}}},
-	}, &stubGenerator{err: errors.New("connection refused")}).Routes()
+		results: []retrieval.SearchResult{{Score: 2.0, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a", Content: "x"}}},
+	}, &stubGenerator{err: errors.New("connection refused")}, DefaultMinScore).Routes()
 	req2 := httptest.NewRequest(http.MethodPost, "/api/ask", bytes.NewBufferString(`{"question":"bm25"}`))
 	rec2 := httptest.NewRecorder()
 	hLLMDown.ServeHTTP(rec2, req2)
@@ -162,7 +192,7 @@ func TestAskStreamEmitsSourcesTokensAndDone(t *testing.T) {
 	h := NewHandler(&stubSearcher{
 		results: []retrieval.SearchResult{
 			{
-				Score: 1.2,
+				Score: 2.0,
 				Chunk: retrieval.Chunk{
 					ID:      "notes.txt:0",
 					DocName: "notes.txt",
@@ -170,7 +200,7 @@ func TestAskStreamEmitsSourcesTokensAndDone(t *testing.T) {
 				},
 			},
 		},
-	}, llmStub).Routes()
+	}, llmStub, DefaultMinScore).Routes()
 
 	req := httptest.NewRequest(http.MethodPost, "/api/ask/stream", bytes.NewBufferString(`{"question":"bm25?"}`))
 	rec := httptest.NewRecorder()
@@ -198,14 +228,32 @@ func TestAskStreamEmitsSourcesTokensAndDone(t *testing.T) {
 	}
 }
 
+func TestAskStreamClearsSourcesOnModelRefusal(t *testing.T) {
+	llmStub := &stubGenerator{streamTokens: []string{"The provided documents ", "do not contain the answer."}}
+	h := NewHandler(&stubSearcher{
+		results: []retrieval.SearchResult{
+			{Score: 2.0, Chunk: retrieval.Chunk{ID: "notes.txt:0", DocName: "notes.txt", Content: "BM25 notes"}},
+		},
+	}, llmStub, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodPost, "/api/ask/stream", bytes.NewBufferString(`{"question":"Who won?"}`))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	body := rec.Body.String()
+	if !strings.Contains(body, `event: sources`+"\n"+`data: {"question":"Who won?","sources":[]}`) {
+		t.Fatalf("expected trailing empty sources event on model refusal, got:\n%s", body)
+	}
+}
+
 func TestAskStreamEmitsErrorEventOnMidStreamFailure(t *testing.T) {
 	llmStub := &stubGenerator{
 		streamTokens: []string{"partial "},
 		err:          errors.New("upstream reset"),
 	}
 	h := NewHandler(&stubSearcher{
-		results: []retrieval.SearchResult{{Score: 1.0, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a", Content: "x"}}},
-	}, llmStub).Routes()
+		results: []retrieval.SearchResult{{Score: 2.0, Chunk: retrieval.Chunk{ID: "a:0", DocName: "a", Content: "x"}}},
+	}, llmStub, DefaultMinScore).Routes()
 
 	req := httptest.NewRequest(http.MethodPost, "/api/ask/stream", bytes.NewBufferString(`{"question":"test"}`))
 	rec := httptest.NewRecorder()
@@ -217,5 +265,22 @@ func TestAskStreamEmitsErrorEventOnMidStreamFailure(t *testing.T) {
 	}
 	if strings.Contains(body, "event: done\n") {
 		t.Fatalf("did not expect done event after stream error:\n%s", body)
+	}
+}
+
+func TestDocumentsProxiesList(t *testing.T) {
+	h := NewHandler(&stubSearcher{
+		docs: []retrieval.DocumentSummary{{Name: "notes.txt", Chunks: 1}},
+	}, &stubGenerator{}, DefaultMinScore).Routes()
+
+	req := httptest.NewRequest(http.MethodGet, "/api/documents", nil)
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), `"name":"notes.txt"`) {
+		t.Fatalf("unexpected body: %s", rec.Body.String())
 	}
 }

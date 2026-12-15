@@ -1,4 +1,4 @@
-use crate::bm25::{Bm25Index, SearchResult};
+use crate::bm25::{Bm25Index, DocumentSummary, SearchResult};
 use axum::extract::State;
 use axum::http::StatusCode;
 use axum::routing::{get, post};
@@ -31,6 +31,11 @@ pub struct HealthResponse {
 }
 
 #[derive(Debug, Serialize)]
+pub struct DocumentsResponse {
+    pub documents: Vec<DocumentSummary>,
+}
+
+#[derive(Debug, Serialize)]
 pub struct ErrorResponse {
     pub error: String,
 }
@@ -38,6 +43,7 @@ pub struct ErrorResponse {
 pub fn router(index: Arc<Bm25Index>) -> Router {
     Router::new()
         .route("/health", get(health_handler))
+        .route("/documents", get(documents_handler))
         .route("/search", post(search_handler))
         .with_state(index)
 }
@@ -58,6 +64,12 @@ async fn health_handler(State(index): State<Arc<Bm25Index>>) -> Json<HealthRespo
         status: "ok",
         chunks: index.num_chunks(),
         terms: index.num_terms(),
+    })
+}
+
+async fn documents_handler(State(index): State<Arc<Bm25Index>>) -> Json<DocumentsResponse> {
+    Json(DocumentsResponse {
+        documents: index.documents(),
     })
 }
 
@@ -154,5 +166,23 @@ mod tests {
             .expect_err("empty query should fail");
         assert_eq!(status, StatusCode::BAD_REQUEST);
         assert_eq!(err.error, "query must not be empty");
+    }
+
+    #[tokio::test]
+    async fn documents_returns_unique_doc_counts() {
+        let Json(resp) = documents_handler(State(test_index())).await;
+        assert_eq!(
+            resp.documents,
+            vec![
+                DocumentSummary {
+                    name: "notes.txt".to_string(),
+                    chunks: 1,
+                },
+                DocumentSummary {
+                    name: "overview.md".to_string(),
+                    chunks: 1,
+                },
+            ]
+        );
     }
 }

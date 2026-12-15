@@ -18,6 +18,12 @@ pub struct SearchResult {
     pub chunk: Chunk,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct DocumentSummary {
+    pub name: String,
+    pub chunks: usize,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Bm25Index {
     pub k1: f64,
@@ -76,6 +82,21 @@ impl Bm25Index {
 
     pub fn num_terms(&self) -> usize {
         self.inverted_index.len()
+    }
+
+    /// Returns unique indexed document names sorted alphabetically with chunk counts.
+    pub fn documents(&self) -> Vec<DocumentSummary> {
+        let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+        for chunk in &self.chunks {
+            *counts.entry(chunk.doc_name.as_str()).or_insert(0) += 1;
+        }
+        counts
+            .into_iter()
+            .map(|(name, chunks)| DocumentSummary {
+                name: name.to_string(),
+                chunks,
+            })
+            .collect()
     }
 
     /// Persists the pre-built index as JSON on disk.
@@ -241,5 +262,33 @@ mod tests {
         let index = Bm25Index::build(sample_chunks(), 1.2, 0.75);
         assert!(index.search("nonexistent", 5).is_empty());
         assert_eq!(index.search("fast", 1).len(), 1);
+    }
+
+    #[test]
+    fn lists_unique_documents_with_chunk_counts() {
+        let mut chunks = sample_chunks();
+        chunks.push(Chunk {
+            id: "doc1.md:1".to_string(),
+            doc_name: "doc1.md".to_string(),
+            doc_path: "docs/doc1.md".to_string(),
+            position: 1,
+            heading: Some("More".to_string()),
+            content: "Second chunk in doc1".to_string(),
+        });
+        let index = Bm25Index::build(chunks, 1.2, 0.75);
+
+        assert_eq!(
+            index.documents(),
+            vec![
+                DocumentSummary {
+                    name: "doc1.md".to_string(),
+                    chunks: 2,
+                },
+                DocumentSummary {
+                    name: "doc2.txt".to_string(),
+                    chunks: 1,
+                },
+            ]
+        );
     }
 }

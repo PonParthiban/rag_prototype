@@ -3,6 +3,62 @@
   "b": 0.75,
   "chunks": [
     {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:0",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 0,
+      "heading": null,
+      "content": "AI-Generated Image Detection and Digital Forensics Page 1\n\nAI-GENERATED IMAGE DETECTION AND DIGITAL FORENSICS\n\nPROJECT DESCRIPTION\n\nB.Sc. Computer Science – Final Year Project\n\nAI-Generated Image Detection and Digital Forensics Page 2\n\n1. INTRODUCTION\n\nAI-Generated Image Detection and Digital Forensics is an intelligent image analysis system developed\n\nto help users examine digital images and identify signs that they may have been generated or\n\nmanipulated using artificial intelligence. Modern generative models can produce highly realistic\n\nimages, making it difficult to assess the origin and authenticity of visual content through visual\n\ninspection alone.\n\nThe proposed application analyses uploaded images using deep-learning models and digital forensic\n\ntechniques. It examines visual patterns, image properties and available metadata to estimate whether\n\nan image is likely to be camera-originated, AI-generated or potentially manipulated. It can also\n\nproduce explainability visualizations and a structured forensic report describing the indicators\n\nconsidered by the system.\n\nThe system is designed as an assistive analysis tool. Its predictions are not definitive proof of\n\nauthenticity or manipulation, because image transformations, compression, editing and unseen\n\ngeneration models can affect detection performance.\n\n1.1 PROJECT DEFINITION\n\nAI-Generated Image Detection and Digital Forensics is a web-based application designed to analyse\n\ndigital images and estimate whether they are likely to be AI-generated or manipulated. It combines\n\ndeep-learning classification, image preprocessing, metadata examination and explainability\n\ntechniques to produce an analysis result with supporting indicators.\n\n1.2 PROBLEM OVERVIEW\n\nImage-generation tools can create realistic photographs, illustrations and other visual content.\n\nImage-editing tools can also modify genuine photographs or combine synthetic and real content. As a\n\nresult, viewers may find it difficult to determine the origin or history of an image by visual inspection\n\nalone.\n\nManual examination of image properties and metadata requires technical knowledge and may not\n\nprovide a reliable conclusion. Metadata can be missing, modified or removed during sharing and"
+    },
+    {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:1",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 1,
+      "heading": null,
+      "content": "to determine the origin or history of an image by visual inspection alone. Manual examination of image properties and metadata requires technical knowledge and may not provide a reliable conclusion. Metadata can be missing, modified or removed during sharing and\n\ncompression. Similarly, visual clues that appear in one type of generated image may not appear in\n\nimages produced by another model.\n\nAn automated detection system can assist image examination by learning visual patterns from\n\nlabelled datasets and combining model predictions with available forensic indicators. However, the\n\nsystem must communicate uncertainty and be evaluated on images from different generators and\n\nprocessing conditions.\n\nAI-Generated Image Detection and Digital Forensics Page 3\n\n1.3 PROJECT OBJECTIVES\n\n• To develop a web-based platform for uploading and analysing digital images.\n\n• To preprocess images and extract relevant image properties and available metadata.\n\n• To train or integrate a deep-learning model for distinguishing likely synthetic images from camera-originated images.\n\n• To investigate signs of image manipulation using suitable forensic analysis techniques.\n\n• To provide explainability visualizations that show image regions influencing model predictions.\n\n• To generate structured forensic reports containing predictions and supporting indicators.\n\n• To evaluate model performance using precision, recall, F1-score and confusion matrices.\n\n• To test generalization across different image sources, generators, resolutions and compression conditions.\n\n1.4 MODULE DESCRIPTION\n\nThe proposed system consists of five major modules that work together to provide the main project\n\nfunctionalities.\n\nModule 1: Image Upload and Preprocessing Module\n\nThis module allows users to upload supported image formats such as JPEG and PNG. It validates file type and size, safely stores the uploaded image and prepares it for analysis. Preprocessing operations may include resizing, normalization and color-space conversion. The original file is retained separately when required so that analysis is not confused with preprocessing changes."
+    },
+    {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:2",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 2,
+      "heading": null,
+      "content": "file type and size, safely stores the uploaded image and prepares it for analysis. Preprocessing operations may include resizing, normalization and color-space conversion. The original file is retained separately when required so that analysis is not confused with preprocessing changes.\n\nModule 2: Image Metadata and Forensic Feature Extraction Module\n\nThis module extracts available metadata such as file format, dimensions, timestamps and EXIF fields. It also calculates file hashes to identify exact duplicate files and preserve a basic record of the analysed input. Additional forensic features, such as compression characteristics or frequency-domain information, may be examined as part of the research. Missing metadata is treated as unavailable evidence and not as proof that an image is synthetic.\n\nModule 3: Deep Learning-Based Image Detection Module\n\nThis module uses a trained image classification model, such as an EfficientNet-based CNN or Vision Transformer, to estimate whether an image belongs to a camera-originated or AI-generated class. The model is trained and evaluated using labelled datasets. The system records the predicted class and model score. The score is presented as model confidence for its prediction and is not interpreted as a guaranteed probability of authenticity.\n\nAI-Generated Image Detection and Digital Forensics Page 4\n\nModule 4: Image Manipulation and Explainability Analysis Module\n\nThis module provides additional analysis to help users understand the model result. Explainability methods such as Grad-CAM can generate heatmaps that highlight regions influencing a classification model. Where suitable techniques and datasets are available, the module can also examine potential manipulation indicators. The system clearly distinguishes model attention visualizations from definitive proof of tampering.\n\nModule 5: Forensic Report and Analysis History Module"
+    },
+    {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:3",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 3,
+      "heading": null,
+      "content": "regions influencing a classification model. Where suitable techniques and datasets are available, the module can also examine potential manipulation indicators. The system clearly distinguishes model attention visualizations from definitive proof of tampering. Module 5: Forensic Report and Analysis History Module\n\nThis module combines the model output, available metadata, extracted indicators and explainability results into a structured report. The report includes the uploaded file's hash, image properties, predicted category, model score, analysis limitations and visualizations. Previous analyses can be stored for review and comparison. The report emphasizes that results are probabilistic and should be interpreted alongside other evidence.\n\n2. SYSTEM SPECIFICATION\n\nSystem specification describes the hardware and software requirements needed to develop, operate\n\nand maintain the proposed application.\n\n2.1 HARDWARE SPECIFICATION\n\n• Processor: Intel Core i5 or equivalent.\n\n• RAM: 8 GB minimum; 16 GB recommended for model training and image processing.\n\n• Storage: 256 GB SSD minimum; additional space recommended for image datasets and model files.\n\n• GPU: Optional but recommended for faster deep-learning training; a compatible cloud GPU may also be used.\n\n• Internet Connection: Required for downloading datasets, model weights and dependencies.\n\n2.2 SOFTWARE SPECIFICATION\n\nComponent Technology\n\nOperating System Windows / Linux\n\nFrontend React.js\n\nProgramming Language Python, TypeScript\n\nBackend Framework FastAPI\n\nDeep Learning PyTorch\n\nComputer Vision OpenCV, Pillow\n\nModel Architecture EfficientNet / Vision Transformer\n\nExplainability Grad-CAM\n\nMetadata Analysis ExifTool / Python metadata libraries\n\nDataset CIFAKE / GenImage or other appropriately licensed datasets\n\nDatabase PostgreSQL / SQLite\n\nImage Storage Local storage or object storage\n\nTesting Pytest\n\nCode Editor Visual Studio Code\n\nAI-Generated Image Detection and Digital Forensics Page 5\n\nComponent Technology\n\nBrowser Google Chrome\n\nAI-Generated Image Detection and Digital Forensics Page 6\n\n3. SYSTEM STUDY\n\nSystem study is an important stage in software development that involves understanding existing"
+    },
+    {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:4",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 4,
+      "heading": null,
+      "content": "Visual Studio Code AI-Generated Image Detection and Digital Forensics Page 5 Component Technology Browser Google Chrome AI-Generated Image Detection and Digital Forensics Page 6 3. SYSTEM STUDY System study is an important stage in software development that involves understanding existing\n\napproaches, identifying their limitations and designing a suitable solution. In this project, the system\n\nstudy focuses on the challenges addressed by the proposed application.\n\n3.1 EXISTING SYSTEM\n\nExisting image verification approaches include manual visual inspection, metadata examination and\n\nmachine-learning-based image classifiers. Visual inspection may identify obvious editing artefacts, but\n\nit is difficult to apply consistently to highly realistic synthetic images. Metadata tools can reveal useful\n\ninformation about a file, but metadata may be removed or changed when images are edited, exported\n\nor shared.\n\nSome AI image detectors classify images using patterns learned from specific datasets or generation\n\nmodels. Their performance may vary when images are compressed, resized, edited or generated by\n\nmodels that were not represented in the training data. A classification result without supporting\n\nindicators may also be difficult for users to interpret.\n\n3.1.1 LIMITATIONS OF EXISTING SYSTEM\n\n• Manual visual inspection can be subjective and time-consuming.\n\n• Metadata may be missing, modified or removed during image sharing.\n\n• Detection models may not generalize to unseen image generators.\n\n• Compression, resizing and editing can affect model performance.\n\n• A classification score alone may not explain why an image was flagged.\n\n• Model predictions can produce false positives and false negatives.\n\n• AI-generated and manipulated images are not always mutually exclusive categories.\n\nAI-Generated Image Detection and Digital Forensics Page 7\n\n3.2 PROPOSED SYSTEM\n\nThe proposed system provides a centralized platform for image analysis using deep-learning\n\nclassification and digital forensic examination. Users upload an image, after which the system"
+    },
+    {
+      "id": "AI_Generated_Image_Detection_Digital_Forensics.pdf:5",
+      "doc_name": "AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "doc_path": "../docs/AI_Generated_Image_Detection_Digital_Forensics.pdf",
+      "position": 5,
+      "heading": null,
+      "content": "always mutually exclusive categories. AI-Generated Image Detection and Digital Forensics Page 7 3.2 PROPOSED SYSTEM The proposed system provides a centralized platform for image analysis using deep-learning classification and digital forensic examination. Users upload an image, after which the system\n\nvalidates the file, extracts available metadata and prepares the image for model inference.\n\nThe detection module estimates whether the image is likely to be AI-generated or camera-originated\n\nbased on patterns learned from labelled datasets. Additional forensic analysis examines available\n\nimage properties, while explainability methods provide visual indications of regions that influenced the\n\nmodel prediction.\n\nThe reporting module combines the prediction, model score, metadata and forensic observations into\n\na structured report. The system also records the limitations of the analysis and communicates\n\nuncertainty. Its performance is evaluated using held-out data and tests involving different image\n\ngenerators and image transformations.\n\n3.3 ADVANTAGES OF PROPOSED SYSTEM\n\n• Automated Image Analysis: Provides a consistent workflow for examining uploaded images.\n\n• Deep Learning Detection: Learns visual patterns associated with synthetic and camera-originated images.\n\n• Metadata Examination: Displays available image properties and metadata.\n\n• Explainable Predictions: Provides visualizations of regions influencing model decisions.\n\n• Forensic Reporting: Combines model results and supporting indicators in one report.\n\n• Analysis History: Maintains records of previously analysed images.\n\n• Model Evaluation: Supports measurable testing using standard classification metrics.\n\n• Digital Awareness: Helps users investigate suspicious visual content while communicating uncertainty.\n\nThe proposed application aims to provide a practical and measurable solution by combining the relevant analysis techniques in a centralized platform. Its results are intended to support human decision-making and should be validated through appropriate testing."
+    },
+    {
+      "id": "Linux_Prog3_and_Prog4.pdf:0",
+      "doc_name": "Linux_Prog3_and_Prog4.pdf",
+      "doc_path": "../docs/Linux_Prog3_and_Prog4.pdf",
+      "position": 0,
+      "heading": null,
+      "content": "3. Construct a Linux Program Using File copy,move and remove in the\n\ndirectory.\n\nAim:To write a Linux shell program to copy, move and remove files within a directory.\n\nAlgorithm:\n\n1. Start the program. 2. Create a directory using mkdir. 3. Enter the directory using cd. 4. Create a file using touch. 5. Copy the file using cp. 6. Move or rename the file using mv. 7. Remove the file using rm. 8. Display the completion message. 9. Stop the program.\n\nProgram:\n\nCreate a script:\n\nnano file_operations.sh\n\nWrite this in script :\n\n#!/bin/bash\n\nmkdir -p mydir\n\ncd mydir\n\necho \"This is a sample file\" > file1.txt\n\ncp file1.txt file2.txt\n\nmv file2.txt file3.txt\n\nrm file3.txt\n\necho \"File operations completed successfully\"\n\nls -l\n\nRun this cmd:\n\nbash file_operations.sh\n\n4. Construct a Linux Program Using Change the File permissions.\n\nAim:To write a Linux shell program to change file permissions using the chmod command.\n\nAlgorithm:\n\n1. Start the program. 2. Create a file using touch. 3. Display the current permissions using ls -l. 4. Add execute permission using chmod. 5. Remove write permission using chmod. 6. Display the modified permissions. 7. Print the success message. 8. Stop the program.\n\nProgram:\n\nCreate a script:\n\nnano permissions.sh\n\nWrite this in script :\n\n#!/bin/bash\n\ntouch sample.txt\n\necho \"Before changing permissions:\"\n\nls -l sample.txt\n\nchmod 644 sample.txt\n\necho \"After chmod 644:\"\n\nls -l sample.txt\n\nchmod 755 sample.txt\n\necho \"After chmod 755:\"\n\nls -l sample.txt\n\nchmod 777 sample.txt\n\necho \"After chmod 777:\"\n\nls -l sample.txt\n\nRun this cmd:\n\nbash permissions.sh"
+    },
+    {
       "id": "notes.txt:0",
       "doc_name": "notes.txt",
       "doc_path": "../docs/notes.txt",
@@ -68,6 +124,13 @@
     }
   ],
   "doc_lengths": [
+    314,
+    295,
+    275,
+    287,
+    293,
+    267,
+    272,
     25,
     77,
     24,
@@ -77,109 +140,351 @@
     34,
     35
   ],
-  "avgdl": 37.5,
+  "avgdl": 153.53333333333333,
   "inverted_index": {
     "0": [
       {
-        "doc_id": 0,
+        "doc_id": 7,
         "tf": 1
       }
     ],
     "1": [
       {
         "doc_id": 0,
+        "tf": 5
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
         "tf": 1
       },
       {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      },
+      {
         "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
         "tf": 1
       }
     ],
     "10": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "15": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "16": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
     "2": [
       {
         "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "200": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "3": [
-      {
-        "doc_id": 5,
         "tf": 2
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "400": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "4b": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "5": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "5b": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "6": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "75": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "a": [
-      {
-        "doc_id": 1,
-        "tf": 1
       },
       {
         "doc_id": 2,
         "tf": 1
       },
       {
+        "doc_id": 3,
+        "tf": 4
+      },
+      {
         "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "200": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "256": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "3": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      },
+      {
+        "doc_id": 6,
+        "tf": 3
+      },
+      {
+        "doc_id": 12,
+        "tf": 2
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "4": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "400": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "4b": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "5": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "5b": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "6": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "644": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "7": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "75": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "755": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "777": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "8": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "9": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "a": [
+      {
+        "doc_id": 0,
+        "tf": 4
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 5
+      },
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 5
+      },
+      {
+        "doc_id": 5,
+        "tf": 5
+      },
+      {
+        "doc_id": 6,
+        "tf": 11
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "about": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "across": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "acts": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "add": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "added": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "additional": [
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
         "tf": 1
       },
       {
@@ -187,26 +492,214 @@
         "tf": 1
       }
     ],
-    "acts": [
+    "addressed": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "added": [
+    "advantages": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "affect": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "after": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "ai": [
+      {
+        "doc_id": 0,
+        "tf": 7
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 5
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "aim": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "aims": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "algorithm": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "allows": [
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "and": [
+    "alone": [
       {
         "doc_id": 0,
         "tf": 2
       },
       {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "alongside": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "also": [
+      {
+        "doc_id": 0,
         "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "always": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "an": [
+      {
+        "doc_id": 0,
+        "tf": 5
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "analyse": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "analysed": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "analyses": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "analysing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "analysis": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 5
       },
       {
         "doc_id": 3,
@@ -218,28 +711,132 @@
       },
       {
         "doc_id": 5,
-        "tf": 1
+        "tf": 6
+      }
+    ],
+    "and": [
+      {
+        "doc_id": 0,
+        "tf": 18
+      },
+      {
+        "doc_id": 1,
+        "tf": 18
+      },
+      {
+        "doc_id": 2,
+        "tf": 14
+      },
+      {
+        "doc_id": 3,
+        "tf": 13
+      },
+      {
+        "doc_id": 4,
+        "tf": 10
+      },
+      {
+        "doc_id": 5,
+        "tf": 12
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
       },
       {
         "doc_id": 7,
+        "tf": 2
+      },
+      {
+        "doc_id": 8,
+        "tf": 2
+      },
+      {
+        "doc_id": 10,
         "tf": 3
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 3
+      }
+    ],
+    "another": [
+      {
+        "doc_id": 1,
+        "tf": 1
       }
     ],
     "answer": [
       {
-        "doc_id": 7,
+        "doc_id": 14,
         "tf": 1
       }
     ],
     "answers": [
       {
-        "doc_id": 3,
+        "doc_id": 10,
         "tf": 1
       }
     ],
     "api": [
       {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "appear": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      }
+    ],
+    "application": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
         "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "apply": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "approaches": [
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "appropriate": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "appropriately": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
@@ -247,29 +844,111 @@
       {
         "doc_id": 3,
         "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 1
       }
     ],
     "are": [
       {
         "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
         "tf": 1
       },
       {
-        "doc_id": 6,
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       },
       {
         "doc_id": 7,
         "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
       }
     ],
-    "as": [
+    "artefacts": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
+    "artificial": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "as": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 9
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
     "asking": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "assess": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "assist": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "assistive": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "associated": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "attention": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
       {
         "doc_id": 3,
         "tf": 1
@@ -277,13 +956,65 @@
     ],
     "augmented": [
       {
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "authenticity": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
         "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "automated": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "available": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "awareness": [
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
     "b": [
       {
         "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
         "tf": 1
       }
     ],
@@ -293,289 +1024,63 @@
         "tf": 1
       },
       {
-        "doc_id": 4,
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
         "tf": 2
       },
       {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "based": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "bash": [
+      {
         "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "basic": [
+      {
+        "doc_id": 2,
         "tf": 1
       }
     ],
     "be": [
       {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "between": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "bm25": [
-      {
         "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 1,
         "tf": 2
       },
       {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
         "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "boundary": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "bracketed": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "building": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "builds": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "by": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "cancels": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "character": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "chunk": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "chunking": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "chunks": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "citations": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "cite": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "cli": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "client": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "comfortably": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "command": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "compact": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "contain": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "context": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "coordinator": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "cpp": [
-      {
-        "doc_id": 5,
-        "tf": 2
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "default": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "disconnects": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "disk": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "do": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "document": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "documents": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "during": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "enforces": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "ensures": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "events": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "extraction": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "fits": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "for": [
-      {
-        "doc_id": 1,
         "tf": 1
       },
       {
@@ -584,16 +1089,162 @@
       },
       {
         "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 8,
         "tf": 1
       }
     ],
-    "frequency": [
+    "because": [
       {
         "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "been": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "before": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "belongs": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "between": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "bin": [
+      {
+        "doc_id": 6,
         "tf": 2
       }
     ],
-    "from": [
+    "bm25": [
+      {
+        "doc_id": 7,
+        "tf": 2
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "boundary": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "bracketed": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "browser": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "building": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "builds": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "but": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "by": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "calculates": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "cam": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "camera": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
       {
         "doc_id": 1,
         "tf": 1
@@ -603,7 +1254,1561 @@
         "tf": 1
       },
       {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "can": [
+      {
+        "doc_id": 0,
+        "tf": 6
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      }
+    ],
+    "cancels": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "categories": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "category": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "cd": [
+      {
         "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "centralized": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "challenges": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "change": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "changed": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "changes": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "changing": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "character": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "characteristics": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "chmod": [
+      {
+        "doc_id": 6,
+        "tf": 9
+      }
+    ],
+    "chrome": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "chunk": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "chunking": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "chunks": [
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "cifake": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "citations": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "cite": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "class": [
+      {
+        "doc_id": 2,
+        "tf": 2
+      }
+    ],
+    "classification": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "classifiers": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "classify": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "clearly": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "cli": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "client": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "cloud": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "clues": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "cmd": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "cnn": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "code": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "color": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "combine": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "combines": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "combining": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "comfortably": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "command": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "communicate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "communicates": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "communicating": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "compact": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "comparison": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "compatible": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "completed": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "completion": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "component": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "compressed": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "compression": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "computer": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "conclusion": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "conditions": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      }
+    ],
+    "confidence": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "confused": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "confusion": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "connection": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "considered": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "consistent": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "consistently": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "consists": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "construct": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "consuming": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "contain": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "containing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "content": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "context": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "conversion": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "coordinator": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "copy": [
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "core": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "cp": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "cpp": [
+      {
+        "doc_id": 12,
+        "tf": 2
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "create": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 5
+      }
+    ],
+    "current": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "data": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "database": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "dataset": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "datasets": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 4
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "decision": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "decisions": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "deep": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "default": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "definition": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "definitive": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "dependencies": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "describes": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "describing": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "description": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "designed": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      }
+    ],
+    "designing": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "detection": [
+      {
+        "doc_id": 0,
+        "tf": 6
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "detectors": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "determine": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "develop": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "developed": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "development": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "different": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "difficult": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "digital": [
+      {
+        "doc_id": 0,
+        "tf": 8
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "dimensions": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "directory": [
+      {
+        "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "disconnects": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "disk": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "display": [
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "displays": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "distinguishes": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "distinguishing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "do": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "document": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "documents": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "domain": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "downloading": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "duplicate": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "during": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "echo": [
+      {
+        "doc_id": 6,
+        "tf": 6
+      }
+    ],
+    "edited": [
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "editing": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "editor": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "efficientnet": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "emphasizes": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "enforces": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "ensures": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "enter": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "equivalent": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "estimate": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "estimates": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "evaluate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "evaluated": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "evaluation": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "events": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "evidence": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "exact": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "examination": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "examine": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "examined": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "examines": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "examining": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "exclusive": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "execute": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "exif": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "exiftool": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "existing": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      }
+    ],
+    "explain": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "explainability": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "explainable": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "exported": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "extract": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "extracted": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "extraction": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "extracts": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "f1": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "false": [
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "fastapi": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "faster": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "feature": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "features": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "fields": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "file": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 4
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 12
+      }
+    ],
+    "file1": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "file2": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "file3": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "files": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "final": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "find": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "fits": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "five": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "flagged": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "focuses": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "for": [
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 5
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 3
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "forensic": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 4
+      }
+    ],
+    "forensics": [
+      {
+        "doc_id": 0,
+        "tf": 5
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "format": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "formats": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "framework": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "frequency": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 7,
+        "tf": 2
+      }
+    ],
+    "from": [
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
         "tf": 1
       }
     ],
@@ -613,75 +2818,435 @@
         "tf": 1
       },
       {
-        "doc_id": 6,
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "functionalities": [
+      {
+        "doc_id": 1,
         "tf": 1
       }
     ],
     "gateway": [
       {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "gb": [
+      {
+        "doc_id": 3,
+        "tf": 3
+      }
+    ],
+    "generalization": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "generalize": [
+      {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "generation": [
+    "generate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
       {
         "doc_id": 2,
         "tf": 1
       }
     ],
-    "gguf": [
+    "generated": [
+      {
+        "doc_id": 0,
+        "tf": 8
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 5
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "generation": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "generative": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "generators": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
+    "genimage": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "genuine": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "gguf": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
     "go": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 2
+      },
+      {
+        "doc_id": 13,
+        "tf": 2
+      }
+    ],
+    "google": [
       {
         "doc_id": 3,
         "tf": 1
       },
       {
         "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "gpu": [
+      {
+        "doc_id": 3,
         "tf": 2
+      }
+    ],
+    "grad": [
+      {
+        "doc_id": 2,
+        "tf": 1
       },
       {
-        "doc_id": 6,
-        "tf": 2
+        "doc_id": 3,
+        "tf": 1
       }
     ],
     "grounding": [
       {
-        "doc_id": 7,
+        "doc_id": 14,
         "tf": 1
       }
     ],
-    "http": [
+    "guaranteed": [
       {
-        "doc_id": 4,
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "hardware": [
+      {
+        "doc_id": 3,
         "tf": 2
       }
     ],
-    "idf": [
+    "hash": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "hashes": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "have": [
       {
         "doc_id": 0,
         "tf": 1
       }
     ],
+    "heatmaps": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "held": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "help": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "helps": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "highlight": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "highly": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "history": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "however": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "http": [
+      {
+        "doc_id": 11,
+        "tf": 2
+      }
+    ],
+    "human": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "i5": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "identify": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "identifying": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "idf": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
     "if": [
       {
-        "doc_id": 6,
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "illustrations": [
+      {
+        "doc_id": 0,
         "tf": 1
       }
     ],
     "image": [
       {
+        "doc_id": 0,
+        "tf": 14
+      },
+      {
         "doc_id": 1,
+        "tf": 12
+      },
+      {
+        "doc_id": 2,
+        "tf": 8
+      },
+      {
+        "doc_id": 3,
+        "tf": 6
+      },
+      {
+        "doc_id": 4,
+        "tf": 11
+      },
+      {
+        "doc_id": 5,
+        "tf": 10
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "images": [
+      {
+        "doc_id": 0,
+        "tf": 4
+      },
+      {
+        "doc_id": 1,
+        "tf": 6
+      },
+      {
+        "doc_id": 4,
+        "tf": 5
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "important": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
         "tf": 1
       }
     ],
     "in": [
       {
         "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      },
+      {
+        "doc_id": 6,
+        "tf": 3
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 2
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "include": [
+      {
+        "doc_id": 1,
         "tf": 1
       },
       {
@@ -689,41 +3254,197 @@
         "tf": 1
       },
       {
-        "doc_id": 5,
-        "tf": 2
-      },
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "includes": [
       {
-        "doc_id": 7,
+        "doc_id": 3,
         "tf": 1
       }
     ],
     "incoming": [
       {
-        "doc_id": 4,
+        "doc_id": 11,
         "tf": 1
       }
     ],
     "index": [
       {
+        "doc_id": 8,
+        "tf": 2
+      }
+    ],
+    "indications": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "indicators": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
         "doc_id": 1,
         "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
       }
     ],
     "inference": [
       {
         "doc_id": 5,
         "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "influenced": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "influencing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "information": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
       }
     ],
     "ingest": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "ingestion": [
       {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "input": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "inside": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "inspection": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      }
+    ],
+    "insufficient": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "integrate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "intel": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "intelligence": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "intelligent": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "intended": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "internet": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "interpret": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "interpreted": [
+      {
+        "doc_id": 2,
         "tf": 1
       },
       {
@@ -731,91 +3452,75 @@
         "tf": 1
       }
     ],
-    "inside": [
+    "into": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "insufficient": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "inverse": [
+    "introduction": [
       {
         "doc_id": 0,
         "tf": 1
       }
     ],
+    "inverse": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "investigate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "involves": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "involving": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
     "is": [
+      {
+        "doc_id": 0,
+        "tf": 4
+      },
       {
         "doc_id": 1,
         "tf": 2
       },
       {
         "doc_id": 2,
-        "tf": 1
+        "tf": 7
       },
       {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "it": [
-      {
-        "doc_id": 2,
+        "doc_id": 3,
         "tf": 1
       },
       {
         "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "json": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "k": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "k1": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "keeping": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "labeled": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "labels": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "limits": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "llama": [
+        "tf": 2
+      },
       {
         "doc_id": 5,
         "tf": 2
@@ -823,49 +3528,97 @@
       {
         "doc_id": 6,
         "tf": 1
-      }
-    ],
-    "llm": [
+      },
       {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "local": [
-      {
-        "doc_id": 2,
-        "tf": 2
-      }
-    ],
-    "model": [
-      {
-        "doc_id": 5,
+        "doc_id": 8,
         "tf": 2
       },
       {
-        "doc_id": 7,
+        "doc_id": 9,
         "tf": 1
-      }
-    ],
-    "must": [
+      },
       {
-        "doc_id": 7,
+        "doc_id": 14,
         "tf": 1
       }
     ],
-    "never": [
+    "it": [
+      {
+        "doc_id": 0,
+        "tf": 5
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "its": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "jpeg": [
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "not": [
+    "js": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "json": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "k": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "k1": [
       {
         "doc_id": 7,
         "tf": 1
       }
     ],
-    "notes": [
+    "keeping": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "knowledge": [
       {
         "doc_id": 0,
         "tf": 1
@@ -875,27 +3628,677 @@
         "tf": 1
       }
     ],
-    "ocr": [
+    "l": [
+      {
+        "doc_id": 6,
+        "tf": 6
+      }
+    ],
+    "labeled": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "labelled": [
       {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "labels": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "language": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "learned": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "learning": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "learns": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "libraries": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "licensed": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "likely": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "limitations": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "limits": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "linux": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "llama": [
+      {
+        "doc_id": 12,
+        "tf": 2
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "llm": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "local": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 2
+      }
+    ],
+    "ls": [
+      {
+        "doc_id": 6,
+        "tf": 6
+      }
+    ],
+    "machine": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "main": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "maintain": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "maintains": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "major": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "making": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "manipulated": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "manipulation": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "manual": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "matrices": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "may": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 7
+      }
+    ],
+    "measurable": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "message": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "metadata": [
+      {
+        "doc_id": 0,
+        "tf": 4
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 4
+      }
+    ],
+    "methods": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "metrics": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "minimum": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      }
+    ],
+    "missing": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "mkdir": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "model": [
+      {
+        "doc_id": 1,
+        "tf": 5
+      },
+      {
+        "doc_id": 2,
+        "tf": 7
+      },
+      {
+        "doc_id": 3,
+        "tf": 8
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 6
+      },
+      {
+        "doc_id": 12,
+        "tf": 2
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "models": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      }
+    ],
+    "modern": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "modified": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "modify": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "module": [
+      {
+        "doc_id": 1,
+        "tf": 4
+      },
+      {
+        "doc_id": 2,
+        "tf": 12
+      },
+      {
+        "doc_id": 3,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "modules": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "move": [
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "must": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "mutually": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "mv": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "mydir": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "nano": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "needed": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "negatives": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "never": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "normalization": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "not": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "notes": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "object": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "objectives": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "observations": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "obvious": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "ocr": [
+      {
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "of": [
       {
+        "doc_id": 0,
+        "tf": 4
+      },
+      {
         "doc_id": 1,
+        "tf": 5
+      },
+      {
+        "doc_id": 2,
+        "tf": 4
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 5
+      },
+      {
+        "doc_id": 8,
         "tf": 2
       }
     ],
     "offline": [
       {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "on": [
+      {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "one": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
     "only": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "opencv": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "operate": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "operating": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
@@ -903,81 +4306,245 @@
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "out": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "over": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "overlap": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "overview": [
+      },
       {
         "doc_id": 2,
         "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 3
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
       }
     ],
-    "parameter": [
+    "optional": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "or": [
+      {
+        "doc_id": 0,
+        "tf": 7
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 5
+      },
       {
         "doc_id": 5,
         "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 1
       }
     ],
-    "parameters": [
+    "origin": [
       {
         "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "pdf": [
+        "tf": 2
+      },
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "pdfs": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "per": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "percent": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "phase": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "pinchain": [
+    "original": [
       {
         "doc_id": 1,
         "tf": 1
       },
       {
         "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "originated": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "other": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      }
+    ],
+    "out": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "output": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "over": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "overlap": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "overview": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "p": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "page": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "parameter": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "parameters": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "part": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "patterns": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "pdf": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "pdfs": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "per": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "percent": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "performance": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
         "tf": 2
       },
       {
@@ -985,9 +4552,53 @@
         "tf": 1
       }
     ],
-    "prompt": [
+    "permission": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "permissions": [
+      {
+        "doc_id": 6,
+        "tf": 7
+      }
+    ],
+    "phase": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "photographs": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      }
+    ],
+    "pillow": [
       {
         "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "pinchain": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 2
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "platform": [
+      {
+        "doc_id": 1,
         "tf": 1
       },
       {
@@ -996,78 +4607,422 @@
       },
       {
         "doc_id": 5,
-        "tf": 1
-      },
+        "tf": 2
+      }
+    ],
+    "png": [
       {
-        "doc_id": 7,
+        "doc_id": 1,
         "tf": 1
       }
     ],
-    "prototype": [
+    "positives": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "postgresql": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "potential": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "potentially": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "practical": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "precision": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "predicted": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "prediction": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "predictions": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "prepares": [
       {
         "doc_id": 1,
         "tf": 1
       },
       {
         "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "preprocess": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "preprocessing": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      }
+    ],
+    "presented": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "preserve": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "previous": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "previously": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "print": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "probabilistic": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "probability": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "problem": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "processing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "processor": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "produce": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "produced": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "program": [
+      {
+        "doc_id": 6,
+        "tf": 10
+      }
+    ],
+    "programming": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "project": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "prompt": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "proof": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "properties": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "proposed": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 4
+      }
+    ],
+    "prototype": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "provide": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "provides": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "pytest": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "python": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      }
+    ],
+    "pytorch": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
     "q4": [
       {
-        "doc_id": 5,
+        "doc_id": 12,
         "tf": 1
       }
     ],
     "quantization": [
       {
-        "doc_id": 5,
+        "doc_id": 12,
         "tf": 1
       }
     ],
     "queries": [
       {
-        "doc_id": 4,
+        "doc_id": 11,
         "tf": 1
       }
     ],
     "query": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "questions": [
       {
-        "doc_id": 3,
+        "doc_id": 10,
         "tf": 1
       },
       {
-        "doc_id": 4,
+        "doc_id": 11,
         "tf": 1
       }
     ],
     "qwen": [
       {
-        "doc_id": 5,
+        "doc_id": 12,
         "tf": 1
       }
     ],
     "rag": [
       {
-        "doc_id": 2,
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "ram": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
     "range": [
       {
-        "doc_id": 5,
+        "doc_id": 12,
         "tf": 1
       }
     ],
     "ranking": [
       {
-        "doc_id": 0,
+        "doc_id": 7,
         "tf": 1
       }
     ],
@@ -1077,47 +5032,255 @@
         "tf": 1
       },
       {
-        "doc_id": 6,
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "real": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "realistic": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
         "tf": 1
       }
     ],
     "rebuild": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "rebuilt": [
       {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "recall": [
+      {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "relevant": [
+    "recommended": [
+      {
+        "doc_id": 3,
+        "tf": 3
+      }
+    ],
+    "record": [
       {
         "doc_id": 2,
         "tf": 1
       }
     ],
-    "reply": [
+    "records": [
       {
-        "doc_id": 7,
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "regions": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "relevant": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
         "tf": 1
       }
     ],
-    "request": [
+    "reliable": [
       {
-        "doc_id": 6,
+        "doc_id": 0,
         "tf": 1
-      }
-    ],
-    "requests": [
+      },
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
+    "remove": [
+      {
+        "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "removed": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      }
+    ],
+    "rename": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "reply": [
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "report": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "reporting": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "reports": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "represented": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "request": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "requests": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
     "require": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "required": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "requirements": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "requires": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "research": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "resized": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "resizing": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "resolutions": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1125,119 +5288,323 @@
     ],
     "responses": [
       {
-        "doc_id": 6,
+        "doc_id": 13,
         "tf": 1
+      }
+    ],
+    "result": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "results": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
       }
     ],
     "retain": [
       {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "retained": [
+      {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
         "tf": 1
       }
     ],
     "retrieval": [
       {
-        "doc_id": 2,
+        "doc_id": 9,
         "tf": 1
       },
       {
-        "doc_id": 4,
+        "doc_id": 11,
         "tf": 1
       }
     ],
     "retrieve": [
       {
-        "doc_id": 2,
+        "doc_id": 9,
         "tf": 1
       }
     ],
     "retrieved": [
       {
-        "doc_id": 7,
+        "doc_id": 14,
         "tf": 1
       }
     ],
-    "rust": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
+    "reveal": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
+    "review": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "rm": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "run": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "rust": [
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "s": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "safely": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "sample": [
+      {
+        "doc_id": 6,
+        "tf": 9
+      }
+    ],
     "saved": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
-    "scanned": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "scope": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "scores": [
+    "sc": [
       {
         "doc_id": 0,
         "tf": 1
       }
     ],
-    "scratch": [
+    "scanned": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "science": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "scope": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "score": [
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "search": [
+      },
       {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "sent": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "sentences": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "served": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "server": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "service": [
+        "doc_id": 2,
+        "tf": 2
+      },
       {
         "doc_id": 3,
         "tf": 1
       },
       {
         "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "scores": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "scratch": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "script": [
+      {
+        "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "search": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "sent": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "sentences": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "separately": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "served": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "server": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "service": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "sh": [
+      {
+        "doc_id": 6,
+        "tf": 4
+      }
+    ],
+    "shared": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "sharing": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "shell": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "should": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "show": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "signs": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "similarly": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "size": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
         "tf": 1
       }
     ],
@@ -1245,57 +5612,137 @@
       {
         "doc_id": 1,
         "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "software": [
+      {
+        "doc_id": 3,
+        "tf": 3
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "solution": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "some": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "sources": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "space": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "specific": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "specification": [
+      {
+        "doc_id": 3,
+        "tf": 4
+      }
+    ],
+    "sqlite": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "ssd": [
+      {
+        "doc_id": 3,
+        "tf": 1
       }
     ],
     "sse": [
       {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 2
+      }
+    ],
+    "stage": [
+      {
         "doc_id": 3,
         "tf": 1
       },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "standard": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "start": [
       {
         "doc_id": 6,
         "tf": 2
       }
     ],
-    "streamed": [
+    "stop": [
+      {
+        "doc_id": 6,
+        "tf": 2
+      }
+    ],
+    "storage": [
+      {
+        "doc_id": 3,
+        "tf": 4
+      }
+    ],
+    "stored": [
       {
         "doc_id": 3,
         "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
       }
     ],
-    "streaming": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "support": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "target": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "term": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "text": [
+    "stores": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1305,65 +5752,433 @@
         "tf": 1
       }
     ],
-    "tf": [
+    "streamed": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "streaming": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "structured": [
       {
         "doc_id": 0,
         "tf": 1
-      }
-    ],
-    "that": [
+      },
       {
-        "doc_id": 7,
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
-    "the": [
+    "studio": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "study": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 3
+      }
+    ],
+    "subjective": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "success": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "successfully": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "such": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 4
+      }
+    ],
+    "suitable": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "support": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "supported": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "supporting": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "supports": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "suspicious": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "synthetic": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "system": [
+      {
+        "doc_id": 0,
+        "tf": 3
+      },
       {
         "doc_id": 1,
         "tf": 3
       },
       {
+        "doc_id": 2,
+        "tf": 2
+      },
+      {
+        "doc_id": 3,
+        "tf": 6
+      },
+      {
         "doc_id": 4,
-        "tf": 4
+        "tf": 8
       },
       {
         "doc_id": 5,
+        "tf": 5
+      }
+    ],
+    "tampering": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "target": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "technical": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "techniques": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "technology": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "term": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "test": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "testing": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "tests": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "text": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      }
+    ],
+    "tf": [
+      {
+        "doc_id": 7,
+        "tf": 1
+      }
+    ],
+    "that": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 4
+      },
+      {
+        "doc_id": 2,
         "tf": 3
       },
       {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "the": [
+      {
+        "doc_id": 0,
+        "tf": 6
+      },
+      {
+        "doc_id": 1,
+        "tf": 6
+      },
+      {
+        "doc_id": 2,
+        "tf": 11
+      },
+      {
+        "doc_id": 3,
+        "tf": 8
+      },
+      {
+        "doc_id": 4,
+        "tf": 6
+      },
+      {
+        "doc_id": 5,
+        "tf": 14
+      },
+      {
         "doc_id": 6,
+        "tf": 15
+      },
+      {
+        "doc_id": 8,
+        "tf": 3
+      },
+      {
+        "doc_id": 11,
         "tf": 4
       },
       {
-        "doc_id": 7,
+        "doc_id": 12,
+        "tf": 3
+      },
+      {
+        "doc_id": 13,
         "tf": 4
+      },
+      {
+        "doc_id": 14,
+        "tf": 4
+      }
+    ],
+    "their": [
+      {
+        "doc_id": 4,
+        "tf": 2
       }
     ],
     "these": [
       {
-        "doc_id": 7,
+        "doc_id": 14,
         "tf": 1
+      }
+    ],
+    "they": [
+      {
+        "doc_id": 0,
+        "tf": 2
       }
     ],
     "this": [
       {
         "doc_id": 1,
         "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 5
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
       }
     ],
     "through": [
       {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "to": [
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
+        "doc_id": 0,
         "tf": 1
       },
       {
@@ -1371,41 +6186,133 @@
         "tf": 1
       },
       {
-        "doc_id": 6,
+        "doc_id": 13,
         "tf": 1
       }
     ],
-    "token": [
-      {
-        "doc_id": 6,
-        "tf": 2
-      }
-    ],
-    "top": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "upstream": [
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "user": [
+    "time": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "uses": [
+    "timestamps": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "to": [
+      {
+        "doc_id": 0,
+        "tf": 8
+      },
       {
         "doc_id": 1,
-        "tf": 1
+        "tf": 11
       },
       {
         "doc_id": 2,
+        "tf": 4
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      },
+      {
+        "doc_id": 6,
+        "tf": 4
+      },
+      {
+        "doc_id": 8,
+        "tf": 3
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "together": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "token": [
+      {
+        "doc_id": 13,
+        "tf": 2
+      }
+    ],
+    "tool": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "tools": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "top": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "touch": [
+      {
+        "doc_id": 6,
+        "tf": 3
+      }
+    ],
+    "train": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "trained": [
+      {
+        "doc_id": 2,
+        "tf": 2
+      }
+    ],
+    "training": [
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "transformations": [
+      {
+        "doc_id": 0,
         "tf": 1
       },
       {
@@ -1413,7 +6320,101 @@
         "tf": 1
       }
     ],
-    "using": [
+    "transformer": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "treated": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "txt": [
+      {
+        "doc_id": 6,
+        "tf": 14
+      }
+    ],
+    "type": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "typescript": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "unavailable": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "uncertainty": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "understand": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "understanding": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "unseen": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "upload": [
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "uploaded": [
       {
         "doc_id": 0,
         "tf": 1
@@ -1423,67 +6424,411 @@
         "tf": 1
       },
       {
-        "doc_id": 6,
+        "doc_id": 2,
         "tf": 1
-      }
-    ],
-    "validates": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "validation": [
+      },
       {
         "doc_id": 3,
         "tf": 1
-      }
-    ],
-    "viewing": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "when": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      }
-    ],
-    "which": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "will": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "window": [
+      },
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "with": [
+    "uploading": [
       {
         "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "upstream": [
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "used": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "useful": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "user": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "users": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "uses": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "using": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      },
+      {
+        "doc_id": 6,
+        "tf": 13
+      },
+      {
+        "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "validated": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "validates": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "validation": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "vary": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "verification": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "viewers": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "viewing": [
+      {
+        "doc_id": 10,
+        "tf": 1
+      }
+    ],
+    "vision": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      }
+    ],
+    "visual": [
+      {
+        "doc_id": 0,
+        "tf": 5
+      },
+      {
+        "doc_id": 1,
+        "tf": 3
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
+        "doc_id": 5,
+        "tf": 3
+      }
+    ],
+    "visualizations": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 2
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "was": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "web": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "weights": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "were": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "when": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 2
+      },
+      {
+        "doc_id": 14,
+        "tf": 1
+      }
+    ],
+    "where": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "whether": [
+      {
+        "doc_id": 0,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "which": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "while": [
+      {
+        "doc_id": 5,
+        "tf": 2
+      }
+    ],
+    "why": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "will": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "window": [
+      {
+        "doc_id": 12,
+        "tf": 1
+      }
+    ],
+    "windows": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
+    "with": [
+      {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
+        "doc_id": 1,
+        "tf": 2
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "within": [
+      {
+        "doc_id": 6,
+        "tf": 1
+      }
+    ],
+    "without": [
+      {
+        "doc_id": 4,
         "tf": 1
       }
     ],
     "word": [
       {
-        "doc_id": 1,
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "words": [
       {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "work": [
+      {
         "doc_id": 1,
+        "tf": 1
+      }
+    ],
+    "workflow": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "write": [
+      {
+        "doc_id": 6,
+        "tf": 5
+      }
+    ],
+    "year": [
+      {
+        "doc_id": 0,
         "tf": 1
       }
     ]

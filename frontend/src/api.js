@@ -1,5 +1,21 @@
 const API_BASE = import.meta.env.VITE_API_BASE || '';
 
+export async function fetchDocuments(signal) {
+  const response = await fetch(`${API_BASE}/api/documents`, { signal });
+  if (!response.ok) {
+    let message = `Failed to load documents (${response.status})`;
+    try {
+      const errJson = await response.json();
+      if (errJson?.error) message = errJson.error;
+    } catch {
+      // Ignore non-JSON error body
+    }
+    throw new Error(message);
+  }
+  const data = await response.json();
+  return Array.isArray(data?.documents) ? data.documents : [];
+}
+
 /**
  * Streams a question to POST /api/ask/stream and invokes callbacks as SSE events arrive.
  */
@@ -37,9 +53,7 @@ export async function streamAsk(
     const { value, done } = await reader.read();
     if (done) break;
 
-    buffer += decoder.decode(value, { stream: true });
-    // Normalize CRLF if any intermediary rewrites line endings
-    buffer = buffer.replace(/\r\n/g, '\n');
+    buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
 
     let boundary;
     while ((boundary = buffer.indexOf('\n\n')) !== -1) {
