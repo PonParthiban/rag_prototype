@@ -1,6 +1,9 @@
 use crate::bm25::{Bm25Index, DocumentSummary, SearchResult};
+use axum::body::Body;
 use axum::extract::State;
-use axum::http::StatusCode;
+use axum::http::{HeaderValue, Request, StatusCode};
+use axum::middleware::{self, Next};
+use axum::response::Response;
 use axum::routing::{get, post};
 use axum::{Json, Router};
 use serde::{Deserialize, Serialize};
@@ -10,6 +13,7 @@ use tokio::net::TcpListener;
 
 const DEFAULT_TOP_K: usize = 5;
 const MAX_TOP_K: usize = 20;
+const REQUEST_ID_HEADER: &str = "x-request-id";
 
 #[derive(Debug, Deserialize)]
 pub struct SearchRequest {
@@ -45,7 +49,34 @@ pub fn router(index: Arc<Bm25Index>) -> Router {
         .route("/health", get(health_handler))
         .route("/documents", get(documents_handler))
         .route("/search", post(search_handler))
+        .layer(middleware::from_fn(request_id_logger))
         .with_state(index)
+}
+
+async fn request_id_logger(req: Request<Body>, next: Next) -> Response {
+    let req_id = req
+        .headers()
+        .get(REQUEST_ID_HEADER)
+        .and_then(|v| v.to_str().ok())
+        .filter(|s| !s.trim().is_empty())
+        .unwrap_or("none")
+        .to_string();
+    let method = req.method().clone();
+    let path = req.uri().path().to_string();
+
+    let mut resp = next.run(req).await;
+    if let Ok(val) = HeaderValue::from_str(&req_id) {
+        resp.headers_mut().insert(REQUEST_ID_HEADER, val);
+    }
+
+    eprintln!(
+        "request_id={} method={} path={} status={}",
+        req_id,
+        method,
+        path,
+        resp.status().as_u16()
+    );
+    resp
 }
 
 pub async fn serve(index: Bm25Index, addr: &str) -> io::Result<()> {

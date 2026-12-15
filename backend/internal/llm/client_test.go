@@ -127,3 +127,19 @@ func TestStreamChatContextCancel(t *testing.T) {
 		t.Fatalf("expected context.Canceled, got %v", err)
 	}
 }
+
+func TestHealthSuccess(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/health" {
+			w.WriteHeader(http.StatusNotFound)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+
+	client := NewClient(srv.URL, "qwen3-4b", 2*time.Second)
+	if err := client.Health(context.Background()); err != nil {
+		t.Fatalf("expected health ok, got %v", err)
+	}
+}

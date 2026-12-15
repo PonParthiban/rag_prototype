@@ -20,13 +20,18 @@ export async function fetchDocuments(signal) {
  * Streams a question to POST /api/ask/stream and invokes callbacks as SSE events arrive.
  */
 export async function streamAsk(
-  { question, topK = 4, signal },
-  { onSources, onToken, onDone, onError }
+  { question, topK = 4, history = [], signal },
+  { onSources, onSearchedFor, onToken, onCorrectedAnswer, onDone, onError }
 ) {
+  const payload = { question, top_k: topK };
+  if (history.length > 0) {
+    payload.history = history;
+  }
+
   const response = await fetch(`${API_BASE}/api/ask/stream`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, top_k: topK }),
+    body: JSON.stringify(payload),
     signal,
   });
 
@@ -49,6 +54,8 @@ export async function streamAsk(
   const decoder = new TextDecoder();
   let buffer = '';
 
+  const callbacks = { onSources, onSearchedFor, onToken, onCorrectedAnswer, onDone, onError };
+
   while (true) {
     const { value, done } = await reader.read();
     if (done) break;
@@ -59,16 +66,16 @@ export async function streamAsk(
     while ((boundary = buffer.indexOf('\n\n')) !== -1) {
       const rawEvent = buffer.slice(0, boundary);
       buffer = buffer.slice(boundary + 2);
-      dispatchEvent(rawEvent, { onSources, onToken, onDone, onError });
+      dispatchEvent(rawEvent, callbacks);
     }
   }
 
   if (buffer.trim()) {
-    dispatchEvent(buffer, { onSources, onToken, onDone, onError });
+    dispatchEvent(buffer, callbacks);
   }
 }
 
-function dispatchEvent(rawEvent, { onSources, onToken, onDone, onError }) {
+function dispatchEvent(rawEvent, { onSources, onSearchedFor, onToken, onCorrectedAnswer, onDone, onError }) {
   let eventName = 'message';
   const dataLines = [];
 
@@ -85,8 +92,12 @@ function dispatchEvent(rawEvent, { onSources, onToken, onDone, onError }) {
 
   if (eventName === 'sources') {
     onSources?.(payload.sources || []);
+  } else if (eventName === 'searched_for') {
+    onSearchedFor?.(payload.query || '');
   } else if (eventName === 'token') {
     onToken?.(payload.token || '');
+  } else if (eventName === 'corrected_answer') {
+    onCorrectedAnswer?.(payload.answer || '');
   } else if (eventName === 'done') {
     onDone?.();
   } else if (eventName === 'error') {

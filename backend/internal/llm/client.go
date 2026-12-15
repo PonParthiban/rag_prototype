@@ -70,9 +70,34 @@ func NewClient(baseURL, model string, timeout time.Duration) *Client {
 	}
 }
 
+// Health checks GET /health on llama-server.
+func (c *Client) Health(ctx context.Context) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, c.baseURL+"/health", nil)
+	if err != nil {
+		return fmt.Errorf("build llm health request: %w", err)
+	}
+	resp, err := c.httpClient.Do(req)
+	if err != nil {
+		return fmt.Errorf("call llama.cpp health: %w", err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("llama.cpp health status %d", resp.StatusCode)
+	}
+	return nil
+}
+
 // Generate sends a non-streaming chat completion request to llama.cpp.
 func (c *Client) Generate(ctx context.Context, systemPrompt, userPrompt string) (string, error) {
-	req, err := c.newChatRequest(ctx, systemPrompt, userPrompt, false)
+	return c.Complete(ctx, []Message{
+		{Role: "system", Content: systemPrompt},
+		{Role: "user", Content: userPrompt},
+	}, 0.1, 512)
+}
+
+// Complete sends a non-streaming chat completion request with explicit messages and parameters.
+func (c *Client) Complete(ctx context.Context, messages []Message, temperature float64, maxTokens int) (string, error) {
+	req, err := c.newChatRequest(ctx, messages, temperature, maxTokens, false)
 	if err != nil {
 		return "", err
 	}
@@ -101,7 +126,11 @@ func (c *Client) Generate(ctx context.Context, systemPrompt, userPrompt string) 
 
 // StreamChat streams assistant tokens from llama.cpp via SSE and invokes onToken per chunk.
 func (c *Client) StreamChat(ctx context.Context, systemPrompt, userPrompt string, onToken func(string) error) error {
-	req, err := c.newChatRequest(ctx, systemPrompt, userPrompt, true)
+	messages := []Message{
+		{Role: "system", Content: systemPrompt},
+		{Role: "user", Content: userPrompt},
+	}
+	req, err := c.newChatRequest(ctx, messages, 0.1, 512, true)
 	if err != nil {
 		return err
 	}
@@ -171,15 +200,12 @@ func (c *Client) StreamChat(ctx context.Context, systemPrompt, userPrompt string
 	return nil
 }
 
-func (c *Client) newChatRequest(ctx context.Context, systemPrompt, userPrompt string, stream bool) (*http.Request, error) {
+func (c *Client) newChatRequest(ctx context.Context, messages []Message, temperature float64, maxTokens int, stream bool) (*http.Request, error) {
 	payload := chatRequest{
-		Model: c.model,
-		Messages: []Message{
-			{Role: "system", Content: systemPrompt},
-			{Role: "user", Content: userPrompt},
-		},
-		Temperature: 0.1,
-		MaxTokens:   512,
+		Model:       c.model,
+		Messages:    messages,
+		Temperature: temperature,
+		MaxTokens:   maxTokens,
 		Stream:      stream,
 	}
 

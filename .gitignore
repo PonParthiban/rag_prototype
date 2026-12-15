@@ -4,21 +4,28 @@ models/
 *.bin
 *.safetensors
 
+# Retrieval index & runtime
+index.json
+retrieval/index.json
+.run/
+*.log
+
+# Rust
+target/
+
+# Frontend
+node_modules/
+dist/
+
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# Rust
-target/
-
 # Environment variables
 .env
 .env.*
-
-# Logs
-*.log
 
 # IDE
 .vscode/

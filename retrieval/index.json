@@ -124,23 +124,23 @@
     }
   ],
   "doc_lengths": [
-    314,
-    295,
-    275,
-    287,
-    293,
-    267,
-    272,
-    25,
-    77,
-    24,
+    225,
+    210,
+    186,
+    233,
+    211,
+    202,
+    230,
+    22,
+    54,
+    18,
+    21,
     27,
-    36,
-    42,
-    34,
-    35
+    33,
+    24,
+    20
   ],
-  "avgdl": 153.53333333333333,
+  "avgdl": 114.4,
   "inverted_index": {
     "0": [
       {
@@ -402,52 +402,6 @@
         "tf": 1
       }
     ],
-    "a": [
-      {
-        "doc_id": 0,
-        "tf": 4
-      },
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 5
-      },
-      {
-        "doc_id": 3,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 5
-      },
-      {
-        "doc_id": 5,
-        "tf": 5
-      },
-      {
-        "doc_id": 6,
-        "tf": 11
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 11,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
-        "tf": 1
-      }
-    ],
     "about": [
       {
         "doc_id": 4,
@@ -460,21 +414,21 @@
         "tf": 1
       }
     ],
-    "acts": [
+    "act": [
       {
         "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "ad": [
+      {
+        "doc_id": 8,
         "tf": 1
       }
     ],
     "add": [
       {
         "doc_id": 6,
-        "tf": 1
-      }
-    ],
-    "added": [
-      {
-        "doc_id": 8,
         "tf": 1
       }
     ],
@@ -492,13 +446,13 @@
         "tf": 1
       }
     ],
-    "addressed": [
+    "address": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "advantages": [
+    "advantage": [
       {
         "doc_id": 5,
         "tf": 1
@@ -556,14 +510,12 @@
     ],
     "aim": [
       {
-        "doc_id": 6,
-        "tf": 2
-      }
-    ],
-    "aims": [
-      {
         "doc_id": 5,
         "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 2
       }
     ],
     "algorithm": [
@@ -572,7 +524,7 @@
         "tf": 2
       }
     ],
-    "allows": [
+    "allow": [
       {
         "doc_id": 1,
         "tf": 1
@@ -620,7 +572,7 @@
         "tf": 1
       }
     ],
-    "always": [
+    "alway": [
       {
         "doc_id": 4,
         "tf": 1
@@ -630,26 +582,14 @@
         "tf": 1
       }
     ],
-    "an": [
-      {
-        "doc_id": 0,
-        "tf": 5
-      },
+    "analys": [
       {
         "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 3,
         "tf": 1
       },
       {
-        "doc_id": 4,
-        "tf": 3
+        "doc_id": 2,
+        "tf": 1
       },
       {
         "doc_id": 5,
@@ -659,32 +599,10 @@
     "analyse": [
       {
         "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "analysed": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "analyses": [
-      {
-        "doc_id": 0,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "analysing": [
-      {
-        "doc_id": 1,
         "tf": 1
       }
     ],
@@ -714,60 +632,6 @@
         "tf": 6
       }
     ],
-    "and": [
-      {
-        "doc_id": 0,
-        "tf": 18
-      },
-      {
-        "doc_id": 1,
-        "tf": 18
-      },
-      {
-        "doc_id": 2,
-        "tf": 14
-      },
-      {
-        "doc_id": 3,
-        "tf": 13
-      },
-      {
-        "doc_id": 4,
-        "tf": 10
-      },
-      {
-        "doc_id": 5,
-        "tf": 12
-      },
-      {
-        "doc_id": 6,
-        "tf": 2
-      },
-      {
-        "doc_id": 7,
-        "tf": 2
-      },
-      {
-        "doc_id": 8,
-        "tf": 2
-      },
-      {
-        "doc_id": 10,
-        "tf": 3
-      },
-      {
-        "doc_id": 11,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
-        "tf": 1
-      },
-      {
-        "doc_id": 14,
-        "tf": 3
-      }
-    ],
     "another": [
       {
         "doc_id": 1,
@@ -776,13 +640,11 @@
     ],
     "answer": [
       {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "answers": [
-      {
         "doc_id": 10,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
         "tf": 1
       }
     ],
@@ -822,7 +684,7 @@
         "tf": 1
       }
     ],
-    "approaches": [
+    "approach": [
       {
         "doc_id": 4,
         "tf": 2
@@ -850,41 +712,7 @@
         "tf": 1
       }
     ],
-    "are": [
-      {
-        "doc_id": 0,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
-        "tf": 3
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 7,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
-        "tf": 1
-      },
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "artefacts": [
+    "artefact": [
       {
         "doc_id": 4,
         "tf": 1
@@ -896,25 +724,7 @@
         "tf": 1
       }
     ],
-    "as": [
-      {
-        "doc_id": 0,
-        "tf": 2
-      },
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 9
-      },
-      {
-        "doc_id": 11,
-        "tf": 1
-      }
-    ],
-    "asking": [
+    "ask": [
       {
         "doc_id": 10,
         "tf": 1
@@ -938,7 +748,7 @@
         "tf": 1
       }
     ],
-    "associated": [
+    "associat": [
       {
         "doc_id": 5,
         "tf": 1
@@ -954,7 +764,7 @@
         "tf": 1
       }
     ],
-    "augmented": [
+    "augment": [
       {
         "doc_id": 9,
         "tf": 1
@@ -970,7 +780,7 @@
         "tf": 1
       }
     ],
-    "automated": [
+    "automat": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1036,7 +846,7 @@
         "tf": 1
       }
     ],
-    "based": [
+    "bas": [
       {
         "doc_id": 0,
         "tf": 1
@@ -1070,43 +880,7 @@
         "tf": 1
       }
     ],
-    "be": [
-      {
-        "doc_id": 0,
-        "tf": 3
-      },
-      {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 4
-      },
-      {
-        "doc_id": 5,
-        "tf": 2
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
     "because": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "been": [
       {
         "doc_id": 0,
         "tf": 1
@@ -1118,7 +892,7 @@
         "tf": 1
       }
     ],
-    "belongs": [
+    "belong": [
       {
         "doc_id": 2,
         "tf": 1
@@ -1160,7 +934,7 @@
         "tf": 1
       }
     ],
-    "bracketed": [
+    "bracket": [
       {
         "doc_id": 14,
         "tf": 1
@@ -1176,55 +950,17 @@
         "tf": 1
       }
     ],
-    "building": [
+    "build": [
       {
         "doc_id": 10,
         "tf": 1
-      }
-    ],
-    "builds": [
+      },
       {
         "doc_id": 11,
         "tf": 1
       }
     ],
-    "but": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      }
-    ],
-    "by": [
-      {
-        "doc_id": 0,
-        "tf": 2
-      },
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
-        "tf": 1
-      }
-    ],
-    "calculates": [
+    "calculate": [
       {
         "doc_id": 2,
         "tf": 1
@@ -1258,47 +994,23 @@
         "tf": 2
       }
     ],
-    "can": [
-      {
-        "doc_id": 0,
-        "tf": 6
-      },
-      {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 2
-      },
-      {
-        "doc_id": 3,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
-        "tf": 4
-      }
-    ],
-    "cancels": [
+    "cancel": [
       {
         "doc_id": 13,
-        "tf": 1
-      }
-    ],
-    "categories": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
         "tf": 1
       }
     ],
     "category": [
       {
         "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
@@ -1308,7 +1020,7 @@
         "tf": 2
       }
     ],
-    "centralized": [
+    "centraliz": [
       {
         "doc_id": 4,
         "tf": 1
@@ -1318,25 +1030,23 @@
         "tf": 2
       }
     ],
-    "challenges": [
+    "challenge": [
       {
         "doc_id": 4,
+        "tf": 1
+      }
+    ],
+    "chang": [
+      {
+        "doc_id": 4,
+        "tf": 1
+      },
+      {
+        "doc_id": 6,
         "tf": 1
       }
     ],
     "change": [
-      {
-        "doc_id": 6,
-        "tf": 2
-      }
-    ],
-    "changed": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "changes": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1344,12 +1054,10 @@
       {
         "doc_id": 2,
         "tf": 1
-      }
-    ],
-    "changing": [
+      },
       {
         "doc_id": 6,
-        "tf": 1
+        "tf": 2
       }
     ],
     "character": [
@@ -1358,7 +1066,7 @@
         "tf": 1
       }
     ],
-    "characteristics": [
+    "characteristic": [
       {
         "doc_id": 2,
         "tf": 1
@@ -1383,16 +1091,8 @@
     "chunk": [
       {
         "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "chunking": [
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "chunks": [
+        "tf": 2
+      },
       {
         "doc_id": 9,
         "tf": 1
@@ -1412,7 +1112,7 @@
         "tf": 1
       }
     ],
-    "citations": [
+    "citation": [
       {
         "doc_id": 14,
         "tf": 1
@@ -1452,7 +1152,7 @@
         "tf": 2
       }
     ],
-    "classifiers": [
+    "classifier": [
       {
         "doc_id": 4,
         "tf": 1
@@ -1492,7 +1192,7 @@
         "tf": 1
       }
     ],
-    "clues": [
+    "clue": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1530,16 +1230,20 @@
         "tf": 1
       }
     ],
-    "combine": [
+    "combin": [
       {
-        "doc_id": 0,
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
-    "combines": [
+    "combine": [
       {
         "doc_id": 0,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 3,
@@ -1548,16 +1252,6 @@
       {
         "doc_id": 5,
         "tf": 2
-      }
-    ],
-    "combining": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
       }
     ],
     "comfortably": [
@@ -1576,19 +1270,17 @@
         "tf": 1
       }
     ],
-    "communicate": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "communicates": [
+    "communicat": [
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "communicating": [
+    "communicate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
       {
         "doc_id": 5,
         "tf": 1
@@ -1612,7 +1304,7 @@
         "tf": 1
       }
     ],
-    "completed": [
+    "complet": [
       {
         "doc_id": 6,
         "tf": 1
@@ -1634,7 +1326,7 @@
         "tf": 1
       }
     ],
-    "compressed": [
+    "compress": [
       {
         "doc_id": 4,
         "tf": 1
@@ -1678,7 +1370,7 @@
         "tf": 1
       }
     ],
-    "conditions": [
+    "condition": [
       {
         "doc_id": 1,
         "tf": 2
@@ -1690,7 +1382,7 @@
         "tf": 1
       }
     ],
-    "confused": [
+    "confus": [
       {
         "doc_id": 1,
         "tf": 1
@@ -1712,9 +1404,15 @@
         "tf": 1
       }
     ],
-    "considered": [
+    "consider": [
       {
         "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "consist": [
+      {
+        "doc_id": 1,
         "tf": 1
       }
     ],
@@ -1730,19 +1428,13 @@
         "tf": 1
       }
     ],
-    "consists": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
     "construct": [
       {
         "doc_id": 6,
         "tf": 2
       }
     ],
-    "consuming": [
+    "consum": [
       {
         "doc_id": 4,
         "tf": 1
@@ -1750,13 +1442,11 @@
     ],
     "contain": [
       {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "containing": [
-      {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 14,
         "tf": 1
       }
     ],
@@ -1866,12 +1556,6 @@
     ],
     "dataset": [
       {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "datasets": [
-      {
         "doc_id": 1,
         "tf": 1
       },
@@ -1881,7 +1565,7 @@
       },
       {
         "doc_id": 3,
-        "tf": 4
+        "tf": 5
       },
       {
         "doc_id": 4,
@@ -1895,13 +1579,7 @@
     "decision": [
       {
         "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "decisions": [
-      {
-        "doc_id": 5,
-        "tf": 1
+        "tf": 2
       }
     ],
     "deep": [
@@ -1960,21 +1638,21 @@
         "tf": 1
       }
     ],
-    "dependencies": [
+    "dependency": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "describes": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "describing": [
+    "describ": [
       {
         "doc_id": 0,
+        "tf": 1
+      }
+    ],
+    "describe": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
@@ -1988,13 +1666,11 @@
         "tf": 1
       }
     ],
-    "designed": [
+    "design": [
       {
         "doc_id": 0,
         "tf": 2
-      }
-    ],
-    "designing": [
+      },
       {
         "doc_id": 4,
         "tf": 1
@@ -2026,7 +1702,7 @@
         "tf": 3
       }
     ],
-    "detectors": [
+    "detector": [
       {
         "doc_id": 4,
         "tf": 1
@@ -2044,17 +1720,15 @@
     ],
     "develop": [
       {
+        "doc_id": 0,
+        "tf": 1
+      },
+      {
         "doc_id": 1,
         "tf": 1
       },
       {
         "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "developed": [
-      {
-        "doc_id": 0,
         "tf": 1
       }
     ],
@@ -2114,7 +1788,7 @@
         "tf": 3
       }
     ],
-    "dimensions": [
+    "dimension": [
       {
         "doc_id": 2,
         "tf": 1
@@ -2126,7 +1800,7 @@
         "tf": 4
       }
     ],
-    "disconnects": [
+    "disconnect": [
       {
         "doc_id": 13,
         "tf": 1
@@ -2140,17 +1814,19 @@
     ],
     "display": [
       {
+        "doc_id": 5,
+        "tf": 1
+      },
+      {
         "doc_id": 6,
         "tf": 3
       }
     ],
-    "displays": [
+    "distinguish": [
       {
-        "doc_id": 5,
+        "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "distinguishes": [
+      },
       {
         "doc_id": 2,
         "tf": 1
@@ -2160,35 +1836,17 @@
         "tf": 1
       }
     ],
-    "distinguishing": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "do": [
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
     "document": [
       {
         "doc_id": 7,
+        "tf": 2
+      },
+      {
+        "doc_id": 9,
         "tf": 1
       },
       {
         "doc_id": 10,
-        "tf": 1
-      }
-    ],
-    "documents": [
-      {
-        "doc_id": 7,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
         "tf": 1
       },
       {
@@ -2202,7 +1860,7 @@
         "tf": 1
       }
     ],
-    "downloading": [
+    "download": [
       {
         "doc_id": 3,
         "tf": 1
@@ -2214,7 +1872,7 @@
         "tf": 1
       }
     ],
-    "during": [
+    "dur": [
       {
         "doc_id": 0,
         "tf": 1
@@ -2238,20 +1896,14 @@
         "tf": 6
       }
     ],
-    "edited": [
-      {
-        "doc_id": 4,
-        "tf": 2
-      }
-    ],
-    "editing": [
+    "edit": [
       {
         "doc_id": 0,
         "tf": 2
       },
       {
         "doc_id": 4,
-        "tf": 2
+        "tf": 4
       }
     ],
     "editor": [
@@ -2270,19 +1922,19 @@
         "tf": 1
       }
     ],
-    "emphasizes": [
+    "emphasiz": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "enforces": [
+    "enforce": [
       {
         "doc_id": 11,
         "tf": 1
       }
     ],
-    "ensures": [
+    "ensure": [
       {
         "doc_id": 12,
         "tf": 1
@@ -2308,21 +1960,13 @@
       {
         "doc_id": 2,
         "tf": 1
-      }
-    ],
-    "estimates": [
+      },
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "evaluate": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "evaluated": [
+    "evaluat": [
       {
         "doc_id": 1,
         "tf": 1
@@ -2336,13 +1980,19 @@
         "tf": 1
       }
     ],
+    "evaluate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
     "evaluation": [
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "events": [
+    "event": [
       {
         "doc_id": 13,
         "tf": 1
@@ -2361,6 +2011,16 @@
     "exact": [
       {
         "doc_id": 2,
+        "tf": 1
+      }
+    ],
+    "examin": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
@@ -2385,7 +2045,7 @@
     "examine": [
       {
         "doc_id": 0,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 2,
@@ -2394,25 +2054,7 @@
       {
         "doc_id": 3,
         "tf": 1
-      }
-    ],
-    "examined": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "examines": [
-      {
-        "doc_id": 0,
-        "tf": 1
       },
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "examining": [
       {
         "doc_id": 5,
         "tf": 1
@@ -2446,7 +2088,7 @@
         "tf": 1
       }
     ],
-    "existing": [
+    "exist": [
       {
         "doc_id": 3,
         "tf": 1
@@ -2490,7 +2132,7 @@
         "tf": 1
       }
     ],
-    "exported": [
+    "export": [
       {
         "doc_id": 4,
         "tf": 1
@@ -2500,11 +2142,17 @@
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "extracted": [
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
       {
         "doc_id": 3,
+        "tf": 1
+      },
+      {
+        "doc_id": 5,
         "tf": 1
       }
     ],
@@ -2515,16 +2163,6 @@
       },
       {
         "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "extracts": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
         "tf": 1
       }
     ],
@@ -2555,16 +2193,10 @@
     "feature": [
       {
         "doc_id": 2,
-        "tf": 1
+        "tf": 2
       }
     ],
-    "features": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "fields": [
+    "field": [
       {
         "doc_id": 2,
         "tf": 1
@@ -2577,11 +2209,11 @@
       },
       {
         "doc_id": 2,
-        "tf": 4
+        "tf": 5
       },
       {
         "doc_id": 3,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 4,
@@ -2593,7 +2225,7 @@
       },
       {
         "doc_id": 6,
-        "tf": 12
+        "tf": 13
       }
     ],
     "file1": [
@@ -2614,20 +2246,6 @@
         "tf": 2
       }
     ],
-    "files": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
     "final": [
       {
         "doc_id": 0,
@@ -2640,7 +2258,7 @@
         "tf": 1
       }
     ],
-    "fits": [
+    "fit": [
       {
         "doc_id": 12,
         "tf": 1
@@ -2652,113 +2270,51 @@
         "tf": 1
       }
     ],
-    "flagged": [
+    "flag": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "focuses": [
+    "focuse": [
       {
         "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "for": [
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 2
-      },
-      {
-        "doc_id": 3,
-        "tf": 5
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      },
-      {
-        "doc_id": 5,
-        "tf": 3
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      },
-      {
-        "doc_id": 10,
-        "tf": 3
-      },
-      {
-        "doc_id": 11,
         "tf": 1
       }
     ],
     "forensic": [
       {
         "doc_id": 0,
-        "tf": 2
+        "tf": 7
       },
       {
         "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
         "tf": 4
-      }
-    ],
-    "forensics": [
-      {
-        "doc_id": 0,
-        "tf": 5
-      },
-      {
-        "doc_id": 1,
-        "tf": 1
       },
       {
         "doc_id": 2,
-        "tf": 1
+        "tf": 4
       },
       {
         "doc_id": 3,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
         "tf": 3
       },
       {
+        "doc_id": 4,
+        "tf": 4
+      },
+      {
         "doc_id": 5,
-        "tf": 1
+        "tf": 5
       }
     ],
     "format": [
       {
-        "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "formats": [
-      {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
         "tf": 1
       }
     ],
@@ -2778,40 +2334,6 @@
         "tf": 2
       }
     ],
-    "from": [
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
-        "tf": 1
-      }
-    ],
     "frontend": [
       {
         "doc_id": 3,
@@ -2826,7 +2348,7 @@
         "tf": 1
       }
     ],
-    "functionalities": [
+    "functionality": [
       {
         "doc_id": 1,
         "tf": 1
@@ -2856,17 +2378,7 @@
         "tf": 1
       }
     ],
-    "generate": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "generated": [
+    "generat": [
       {
         "doc_id": 0,
         "tf": 8
@@ -2892,6 +2404,16 @@
         "tf": 2
       }
     ],
+    "generate": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 2,
+        "tf": 1
+      }
+    ],
     "generation": [
       {
         "doc_id": 0,
@@ -2912,7 +2434,7 @@
         "tf": 1
       }
     ],
-    "generators": [
+    "generator": [
       {
         "doc_id": 1,
         "tf": 2
@@ -2984,7 +2506,7 @@
         "tf": 1
       }
     ],
-    "grounding": [
+    "ground": [
       {
         "doc_id": 14,
         "tf": 1
@@ -3004,23 +2526,15 @@
     ],
     "hash": [
       {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "hashes": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "have": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "heatmaps": [
+    "heatmap": [
       {
         "doc_id": 2,
         "tf": 1
@@ -3040,9 +2554,7 @@
       {
         "doc_id": 2,
         "tf": 1
-      }
-    ],
-    "helps": [
+      },
       {
         "doc_id": 5,
         "tf": 1
@@ -3121,13 +2633,7 @@
       },
       {
         "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "identifying": [
-      {
-        "doc_id": 4,
-        "tf": 1
+        "tf": 2
       }
     ],
     "idf": [
@@ -3136,13 +2642,7 @@
         "tf": 1
       }
     ],
-    "if": [
-      {
-        "doc_id": 13,
-        "tf": 1
-      }
-    ],
-    "illustrations": [
+    "illustration": [
       {
         "doc_id": 0,
         "tf": 1
@@ -3151,11 +2651,11 @@
     "image": [
       {
         "doc_id": 0,
-        "tf": 14
+        "tf": 18
       },
       {
         "doc_id": 1,
-        "tf": 12
+        "tf": 18
       },
       {
         "doc_id": 2,
@@ -3167,33 +2667,15 @@
       },
       {
         "doc_id": 4,
-        "tf": 11
+        "tf": 16
       },
       {
         "doc_id": 5,
-        "tf": 10
+        "tf": 13
       },
       {
         "doc_id": 8,
         "tf": 1
-      }
-    ],
-    "images": [
-      {
-        "doc_id": 0,
-        "tf": 4
-      },
-      {
-        "doc_id": 1,
-        "tf": 6
-      },
-      {
-        "doc_id": 4,
-        "tf": 5
-      },
-      {
-        "doc_id": 5,
-        "tf": 3
       }
     ],
     "important": [
@@ -3203,44 +2685,6 @@
       },
       {
         "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "in": [
-      {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 3
-      },
-      {
-        "doc_id": 5,
-        "tf": 2
-      },
-      {
-        "doc_id": 6,
-        "tf": 3
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
-        "tf": 2
-      },
-      {
-        "doc_id": 14,
         "tf": 1
       }
     ],
@@ -3254,17 +2698,15 @@
         "tf": 1
       },
       {
+        "doc_id": 3,
+        "tf": 1
+      },
+      {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "includes": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "incoming": [
+    "incom": [
       {
         "doc_id": 11,
         "tf": 1
@@ -3276,13 +2718,13 @@
         "tf": 2
       }
     ],
-    "indications": [
+    "indication": [
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "indicators": [
+    "indicator": [
       {
         "doc_id": 0,
         "tf": 2
@@ -3318,13 +2760,7 @@
         "tf": 1
       }
     ],
-    "influenced": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "influencing": [
+    "influenc": [
       {
         "doc_id": 1,
         "tf": 1
@@ -3339,7 +2775,7 @@
       },
       {
         "doc_id": 5,
-        "tf": 1
+        "tf": 2
       }
     ],
     "information": [
@@ -3424,7 +2860,7 @@
         "tf": 1
       }
     ],
-    "intended": [
+    "intend": [
       {
         "doc_id": 5,
         "tf": 1
@@ -3438,27 +2874,15 @@
     ],
     "interpret": [
       {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "interpreted": [
-      {
         "doc_id": 2,
         "tf": 1
       },
       {
         "doc_id": 3,
         "tf": 1
-      }
-    ],
-    "into": [
-      {
-        "doc_id": 3,
-        "tf": 1
       },
       {
-        "doc_id": 5,
+        "doc_id": 4,
         "tf": 1
       }
     ],
@@ -3484,7 +2908,13 @@
         "tf": 1
       }
     ],
-    "involves": [
+    "involv": [
+      {
+        "doc_id": 5,
+        "tf": 1
+      }
+    ],
+    "involve": [
       {
         "doc_id": 3,
         "tf": 1
@@ -3492,94 +2922,6 @@
       {
         "doc_id": 4,
         "tf": 1
-      }
-    ],
-    "involving": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "is": [
-      {
-        "doc_id": 0,
-        "tf": 4
-      },
-      {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 7
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      },
-      {
-        "doc_id": 5,
-        "tf": 2
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 2
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "it": [
-      {
-        "doc_id": 0,
-        "tf": 5
-      },
-      {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 11,
-        "tf": 1
-      }
-    ],
-    "its": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 2
       }
     ],
     "jpeg": [
@@ -3612,7 +2954,7 @@
         "tf": 1
       }
     ],
-    "keeping": [
+    "keep": [
       {
         "doc_id": 12,
         "tf": 1
@@ -3634,13 +2976,13 @@
         "tf": 6
       }
     ],
-    "labeled": [
+    "label": [
       {
         "doc_id": 14,
-        "tf": 1
+        "tf": 2
       }
     ],
-    "labelled": [
+    "labell": [
       {
         "doc_id": 1,
         "tf": 1
@@ -3654,29 +2996,13 @@
         "tf": 1
       }
     ],
-    "labels": [
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
     "language": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "learned": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "learning": [
+    "learn": [
       {
         "doc_id": 0,
         "tf": 2
@@ -3695,26 +3021,20 @@
       },
       {
         "doc_id": 4,
-        "tf": 2
+        "tf": 3
       },
       {
         "doc_id": 5,
-        "tf": 2
+        "tf": 4
       }
     ],
-    "learns": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "libraries": [
+    "library": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "licensed": [
+    "licens": [
       {
         "doc_id": 3,
         "tf": 1
@@ -3734,7 +3054,13 @@
         "tf": 1
       }
     ],
-    "limitations": [
+    "limit": [
+      {
+        "doc_id": 11,
+        "tf": 1
+      }
+    ],
+    "limitation": [
       {
         "doc_id": 3,
         "tf": 1
@@ -3745,12 +3071,6 @@
       },
       {
         "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "limits": [
-      {
-        "doc_id": 11,
         "tf": 1
       }
     ],
@@ -3812,9 +3132,7 @@
       {
         "doc_id": 3,
         "tf": 1
-      }
-    ],
-    "maintains": [
+      },
       {
         "doc_id": 5,
         "tf": 1
@@ -3826,7 +3144,7 @@
         "tf": 1
       }
     ],
-    "making": [
+    "mak": [
       {
         "doc_id": 0,
         "tf": 1
@@ -3836,7 +3154,7 @@
         "tf": 1
       }
     ],
-    "manipulated": [
+    "manipulat": [
       {
         "doc_id": 0,
         "tf": 3
@@ -3878,32 +3196,10 @@
         "tf": 2
       }
     ],
-    "matrices": [
+    "matrice": [
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "may": [
-      {
-        "doc_id": 0,
-        "tf": 3
-      },
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 2
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 7
       }
     ],
     "measurable": [
@@ -3944,7 +3240,7 @@
         "tf": 4
       }
     ],
-    "methods": [
+    "method": [
       {
         "doc_id": 2,
         "tf": 1
@@ -3954,7 +3250,7 @@
         "tf": 1
       }
     ],
-    "metrics": [
+    "metric": [
       {
         "doc_id": 5,
         "tf": 1
@@ -3966,7 +3262,7 @@
         "tf": 2
       }
     ],
-    "missing": [
+    "miss": [
       {
         "doc_id": 0,
         "tf": 1
@@ -3992,6 +3288,10 @@
     ],
     "model": [
       {
+        "doc_id": 0,
+        "tf": 3
+      },
+      {
         "doc_id": 1,
         "tf": 5
       },
@@ -4005,7 +3305,7 @@
       },
       {
         "doc_id": 4,
-        "tf": 2
+        "tf": 5
       },
       {
         "doc_id": 5,
@@ -4020,26 +3320,16 @@
         "tf": 1
       }
     ],
-    "models": [
-      {
-        "doc_id": 0,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 3
-      }
-    ],
     "modern": [
       {
         "doc_id": 0,
         "tf": 1
       }
     ],
-    "modified": [
+    "modify": [
       {
         "doc_id": 0,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 1,
@@ -4054,16 +3344,10 @@
         "tf": 1
       }
     ],
-    "modify": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      }
-    ],
     "module": [
       {
         "doc_id": 1,
-        "tf": 4
+        "tf": 5
       },
       {
         "doc_id": 2,
@@ -4076,12 +3360,6 @@
       {
         "doc_id": 5,
         "tf": 2
-      }
-    ],
-    "modules": [
-      {
-        "doc_id": 1,
-        "tf": 1
       }
     ],
     "move": [
@@ -4128,13 +3406,13 @@
         "tf": 2
       }
     ],
-    "needed": [
+    "need": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "negatives": [
+    "negative": [
       {
         "doc_id": 4,
         "tf": 1
@@ -4156,29 +3434,7 @@
         "tf": 1
       }
     ],
-    "not": [
-      {
-        "doc_id": 0,
-        "tf": 2
-      },
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 4
-      },
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "notes": [
+    "note": [
       {
         "doc_id": 7,
         "tf": 1
@@ -4194,13 +3450,13 @@
         "tf": 1
       }
     ],
-    "objectives": [
+    "objective": [
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "observations": [
+    "observation": [
       {
         "doc_id": 5,
         "tf": 1
@@ -4218,53 +3474,9 @@
         "tf": 1
       }
     ],
-    "of": [
-      {
-        "doc_id": 0,
-        "tf": 4
-      },
-      {
-        "doc_id": 1,
-        "tf": 5
-      },
-      {
-        "doc_id": 2,
-        "tf": 4
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 5
-      },
-      {
-        "doc_id": 8,
-        "tf": 2
-      }
-    ],
     "offline": [
       {
         "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "on": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
         "tf": 1
       }
     ],
@@ -4290,19 +3502,19 @@
         "tf": 1
       }
     ],
+    "operat": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
     "operate": [
       {
         "doc_id": 3,
         "tf": 1
       }
     ],
-    "operating": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "operations": [
+    "operation": [
       {
         "doc_id": 1,
         "tf": 1
@@ -4326,36 +3538,6 @@
         "tf": 1
       }
     ],
-    "or": [
-      {
-        "doc_id": 0,
-        "tf": 7
-      },
-      {
-        "doc_id": 1,
-        "tf": 3
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 3,
-        "tf": 3
-      },
-      {
-        "doc_id": 4,
-        "tf": 5
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 1
-      }
-    ],
     "origin": [
       {
         "doc_id": 0,
@@ -4376,7 +3558,7 @@
         "tf": 1
       }
     ],
-    "originated": [
+    "originat": [
       {
         "doc_id": 0,
         "tf": 1
@@ -4402,16 +3584,6 @@
       {
         "doc_id": 3,
         "tf": 2
-      }
-    ],
-    "out": [
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
       }
     ],
     "output": [
@@ -4476,13 +3648,11 @@
     ],
     "parameter": [
       {
-        "doc_id": 12,
-        "tf": 1
-      }
-    ],
-    "parameters": [
-      {
         "doc_id": 7,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
         "tf": 1
       }
     ],
@@ -4492,7 +3662,7 @@
         "tf": 1
       }
     ],
-    "patterns": [
+    "pattern": [
       {
         "doc_id": 0,
         "tf": 1
@@ -4513,13 +3683,7 @@
     "pdf": [
       {
         "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "pdfs": [
-      {
-        "doc_id": 8,
-        "tf": 1
+        "tf": 2
       }
     ],
     "per": [
@@ -4555,13 +3719,7 @@
     "permission": [
       {
         "doc_id": 6,
-        "tf": 2
-      }
-    ],
-    "permissions": [
-      {
-        "doc_id": 6,
-        "tf": 7
+        "tf": 9
       }
     ],
     "phase": [
@@ -4570,7 +3728,7 @@
         "tf": 1
       }
     ],
-    "photographs": [
+    "photograph": [
       {
         "doc_id": 0,
         "tf": 2
@@ -4616,7 +3774,7 @@
         "tf": 1
       }
     ],
-    "positives": [
+    "positive": [
       {
         "doc_id": 4,
         "tf": 1
@@ -4656,7 +3814,7 @@
         "tf": 1
       }
     ],
-    "predicted": [
+    "predict": [
       {
         "doc_id": 2,
         "tf": 1
@@ -4668,16 +3826,6 @@
     ],
     "prediction": [
       {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 2
-      }
-    ],
-    "predictions": [
-      {
         "doc_id": 0,
         "tf": 1
       },
@@ -4686,15 +3834,19 @@
         "tf": 3
       },
       {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
         "doc_id": 4,
         "tf": 1
       },
       {
         "doc_id": 5,
-        "tf": 1
+        "tf": 3
       }
     ],
-    "prepares": [
+    "prepare": [
       {
         "doc_id": 1,
         "tf": 1
@@ -4710,25 +3862,19 @@
     ],
     "preprocess": [
       {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "preprocessing": [
-      {
         "doc_id": 0,
         "tf": 1
       },
       {
         "doc_id": 1,
-        "tf": 3
+        "tf": 4
       },
       {
         "doc_id": 2,
         "tf": 2
       }
     ],
-    "presented": [
+    "present": [
       {
         "doc_id": 2,
         "tf": 1
@@ -4776,7 +3922,7 @@
         "tf": 1
       }
     ],
-    "processing": [
+    "process": [
       {
         "doc_id": 1,
         "tf": 1
@@ -4792,6 +3938,12 @@
         "tf": 1
       }
     ],
+    "produc": [
+      {
+        "doc_id": 1,
+        "tf": 1
+      }
+    ],
     "produce": [
       {
         "doc_id": 0,
@@ -4802,22 +3954,14 @@
         "tf": 1
       }
     ],
-    "produced": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
     "program": [
-      {
-        "doc_id": 6,
-        "tf": 10
-      }
-    ],
-    "programming": [
       {
         "doc_id": 3,
         "tf": 1
+      },
+      {
+        "doc_id": 6,
+        "tf": 10
       }
     ],
     "project": [
@@ -4866,7 +4010,7 @@
         "tf": 1
       }
     ],
-    "properties": [
+    "property": [
       {
         "doc_id": 0,
         "tf": 2
@@ -4884,7 +4028,7 @@
         "tf": 2
       }
     ],
-    "proposed": [
+    "propos": [
       {
         "doc_id": 0,
         "tf": 1
@@ -4926,12 +4070,6 @@
         "tf": 3
       },
       {
-        "doc_id": 5,
-        "tf": 2
-      }
-    ],
-    "provides": [
-      {
         "doc_id": 2,
         "tf": 1
       },
@@ -4941,7 +4079,7 @@
       },
       {
         "doc_id": 5,
-        "tf": 3
+        "tf": 5
       }
     ],
     "pytest": [
@@ -4974,19 +4112,17 @@
         "tf": 1
       }
     ],
-    "queries": [
+    "query": [
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
       {
         "doc_id": 11,
         "tf": 1
       }
     ],
-    "query": [
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "questions": [
+    "question": [
       {
         "doc_id": 10,
         "tf": 1
@@ -5020,7 +4156,7 @@
         "tf": 1
       }
     ],
-    "ranking": [
+    "rank": [
       {
         "doc_id": 7,
         "tf": 1
@@ -5074,7 +4210,7 @@
         "tf": 1
       }
     ],
-    "recommended": [
+    "recommend": [
       {
         "doc_id": 3,
         "tf": 3
@@ -5083,20 +4219,14 @@
     "record": [
       {
         "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "records": [
-      {
-        "doc_id": 2,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 5,
         "tf": 2
       }
     ],
-    "regions": [
+    "region": [
       {
         "doc_id": 1,
         "tf": 1
@@ -5138,13 +4268,7 @@
         "tf": 1
       }
     ],
-    "remove": [
-      {
-        "doc_id": 6,
-        "tf": 4
-      }
-    ],
-    "removed": [
+    "remov": [
       {
         "doc_id": 0,
         "tf": 1
@@ -5156,6 +4280,12 @@
       {
         "doc_id": 4,
         "tf": 2
+      }
+    ],
+    "remove": [
+      {
+        "doc_id": 6,
+        "tf": 4
       }
     ],
     "rename": [
@@ -5176,6 +4306,10 @@
         "tf": 1
       },
       {
+        "doc_id": 1,
+        "tf": 1
+      },
+      {
         "doc_id": 2,
         "tf": 1
       },
@@ -5185,22 +4319,10 @@
       },
       {
         "doc_id": 5,
-        "tf": 2
+        "tf": 4
       }
     ],
-    "reporting": [
-      {
-        "doc_id": 5,
-        "tf": 2
-      }
-    ],
-    "reports": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "represented": [
+    "represent": [
       {
         "doc_id": 4,
         "tf": 1
@@ -5208,23 +4330,15 @@
     ],
     "request": [
       {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
         "doc_id": 13,
         "tf": 1
       }
     ],
-    "requests": [
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "require": [
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "required": [
+    "requir": [
       {
         "doc_id": 1,
         "tf": 1
@@ -5238,19 +4352,23 @@
         "tf": 1
       }
     ],
-    "requirements": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "requires": [
+    "require": [
       {
         "doc_id": 0,
         "tf": 1
       },
       {
         "doc_id": 1,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "requirement": [
+      {
+        "doc_id": 3,
         "tf": 1
       }
     ],
@@ -5260,13 +4378,7 @@
         "tf": 1
       }
     ],
-    "resized": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "resizing": [
+    "resiz": [
       {
         "doc_id": 1,
         "tf": 1
@@ -5277,16 +4389,16 @@
       },
       {
         "doc_id": 4,
-        "tf": 1
+        "tf": 2
       }
     ],
-    "resolutions": [
+    "resolution": [
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "responses": [
+    "response": [
       {
         "doc_id": 13,
         "tf": 1
@@ -5302,14 +4414,12 @@
         "tf": 1
       },
       {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "results": [
-      {
         "doc_id": 3,
         "tf": 2
+      },
+      {
+        "doc_id": 4,
+        "tf": 1
       },
       {
         "doc_id": 5,
@@ -5318,17 +4428,21 @@
     ],
     "retain": [
       {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "retained": [
-      {
         "doc_id": 1,
         "tf": 1
       },
       {
         "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      }
+    ],
+    "retriev": [
+      {
+        "doc_id": 14,
         "tf": 1
       }
     ],
@@ -5345,12 +4459,6 @@
     "retrieve": [
       {
         "doc_id": 9,
-        "tf": 1
-      }
-    ],
-    "retrieved": [
-      {
-        "doc_id": 14,
         "tf": 1
       }
     ],
@@ -5392,12 +4500,6 @@
         "tf": 1
       }
     ],
-    "s": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
     "safely": [
       {
         "doc_id": 1,
@@ -5414,7 +4516,7 @@
         "tf": 9
       }
     ],
-    "saved": [
+    "sav": [
       {
         "doc_id": 8,
         "tf": 1
@@ -5426,7 +4528,7 @@
         "tf": 1
       }
     ],
-    "scanned": [
+    "scan": [
       {
         "doc_id": 8,
         "tf": 1
@@ -5464,9 +4566,7 @@
       {
         "doc_id": 5,
         "tf": 1
-      }
-    ],
-    "scores": [
+      },
       {
         "doc_id": 7,
         "tf": 1
@@ -5496,7 +4596,7 @@
         "tf": 1
       }
     ],
-    "sentences": [
+    "sentence": [
       {
         "doc_id": 8,
         "tf": 1
@@ -5512,7 +4612,7 @@
         "tf": 1
       }
     ],
-    "served": [
+    "serv": [
       {
         "doc_id": 12,
         "tf": 1
@@ -5540,13 +4640,7 @@
         "tf": 4
       }
     ],
-    "shared": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "sharing": [
+    "shar": [
       {
         "doc_id": 0,
         "tf": 1
@@ -5557,7 +4651,7 @@
       },
       {
         "doc_id": 4,
-        "tf": 1
+        "tf": 2
       }
     ],
     "shell": [
@@ -5566,23 +4660,13 @@
         "tf": 2
       }
     ],
-    "should": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
     "show": [
       {
         "doc_id": 1,
         "tf": 1
       }
     ],
-    "signs": [
+    "sign": [
       {
         "doc_id": 0,
         "tf": 1
@@ -5608,20 +4692,6 @@
         "tf": 1
       }
     ],
-    "so": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
     "software": [
       {
         "doc_id": 3,
@@ -5642,13 +4712,7 @@
         "tf": 1
       }
     ],
-    "some": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "sources": [
+    "source": [
       {
         "doc_id": 1,
         "tf": 1
@@ -5730,19 +4794,19 @@
         "tf": 2
       }
     ],
+    "stor": [
+      {
+        "doc_id": 3,
+        "tf": 1
+      }
+    ],
     "storage": [
       {
         "doc_id": 3,
         "tf": 4
       }
     ],
-    "stored": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "stores": [
+    "store": [
       {
         "doc_id": 1,
         "tf": 1
@@ -5752,27 +4816,17 @@
         "tf": 1
       }
     ],
-    "streamed": [
+    "stream": [
       {
         "doc_id": 10,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 13,
-        "tf": 1
+        "tf": 2
       }
     ],
-    "streaming": [
-      {
-        "doc_id": 10,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
-        "tf": 1
-      }
-    ],
-    "structured": [
+    "structur": [
       {
         "doc_id": 0,
         "tf": 1
@@ -5828,16 +4882,6 @@
         "tf": 1
       }
     ],
-    "such": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 4
-      }
-    ],
     "suitable": [
       {
         "doc_id": 1,
@@ -5858,28 +4902,12 @@
     ],
     "support": [
       {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "supported": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      }
-    ],
-    "supporting": [
-      {
         "doc_id": 0,
         "tf": 1
       },
       {
         "doc_id": 1,
-        "tf": 1
+        "tf": 2
       },
       {
         "doc_id": 4,
@@ -5887,12 +4915,10 @@
       },
       {
         "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "supports": [
+        "tf": 3
+      },
       {
-        "doc_id": 5,
+        "doc_id": 8,
         "tf": 1
       }
     ],
@@ -5950,7 +4976,7 @@
         "tf": 5
       }
     ],
-    "tampering": [
+    "tamper": [
       {
         "doc_id": 2,
         "tf": 1
@@ -5976,7 +5002,7 @@
         "tf": 1
       }
     ],
-    "techniques": [
+    "technique": [
       {
         "doc_id": 0,
         "tf": 2
@@ -6018,22 +5044,14 @@
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "testing": [
+      },
       {
         "doc_id": 3,
         "tf": 1
       },
       {
         "doc_id": 5,
-        "tf": 2
-      }
-    ],
-    "tests": [
-      {
-        "doc_id": 5,
-        "tf": 1
+        "tf": 3
       }
     ],
     "text": [
@@ -6052,199 +5070,15 @@
         "tf": 1
       }
     ],
-    "that": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 1,
-        "tf": 4
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 3,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "the": [
-      {
-        "doc_id": 0,
-        "tf": 6
-      },
-      {
-        "doc_id": 1,
-        "tf": 6
-      },
-      {
-        "doc_id": 2,
-        "tf": 11
-      },
-      {
-        "doc_id": 3,
-        "tf": 8
-      },
-      {
-        "doc_id": 4,
-        "tf": 6
-      },
-      {
-        "doc_id": 5,
-        "tf": 14
-      },
-      {
-        "doc_id": 6,
-        "tf": 15
-      },
-      {
-        "doc_id": 8,
-        "tf": 3
-      },
-      {
-        "doc_id": 11,
-        "tf": 4
-      },
-      {
-        "doc_id": 12,
-        "tf": 3
-      },
-      {
-        "doc_id": 13,
-        "tf": 4
-      },
-      {
-        "doc_id": 14,
-        "tf": 4
-      }
-    ],
-    "their": [
-      {
-        "doc_id": 4,
-        "tf": 2
-      }
-    ],
-    "these": [
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "they": [
-      {
-        "doc_id": 0,
-        "tf": 2
-      }
-    ],
-    "this": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 3
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 6,
-        "tf": 5
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "through": [
-      {
-        "doc_id": 0,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
-        "tf": 1
-      }
-    ],
     "time": [
       {
         "doc_id": 4,
         "tf": 1
       }
     ],
-    "timestamps": [
+    "timestamp": [
       {
         "doc_id": 2,
-        "tf": 1
-      }
-    ],
-    "to": [
-      {
-        "doc_id": 0,
-        "tf": 8
-      },
-      {
-        "doc_id": 1,
-        "tf": 11
-      },
-      {
-        "doc_id": 2,
-        "tf": 4
-      },
-      {
-        "doc_id": 3,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 4
-      },
-      {
-        "doc_id": 5,
-        "tf": 3
-      },
-      {
-        "doc_id": 6,
-        "tf": 4
-      },
-      {
-        "doc_id": 8,
-        "tf": 3
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
-        "tf": 1
-      },
-      {
-        "doc_id": 13,
         "tf": 1
       }
     ],
@@ -6263,13 +5097,7 @@
     "tool": [
       {
         "doc_id": 0,
-        "tf": 1
-      }
-    ],
-    "tools": [
-      {
-        "doc_id": 0,
-        "tf": 2
+        "tf": 3
       },
       {
         "doc_id": 4,
@@ -6292,15 +5120,11 @@
       {
         "doc_id": 1,
         "tf": 1
-      }
-    ],
-    "trained": [
+      },
       {
         "doc_id": 2,
         "tf": 2
-      }
-    ],
-    "training": [
+      },
       {
         "doc_id": 3,
         "tf": 2
@@ -6310,7 +5134,7 @@
         "tf": 1
       }
     ],
-    "transformations": [
+    "transformation": [
       {
         "doc_id": 0,
         "tf": 1
@@ -6330,7 +5154,7 @@
         "tf": 1
       }
     ],
-    "treated": [
+    "treat": [
       {
         "doc_id": 2,
         "tf": 1
@@ -6378,9 +5202,7 @@
       {
         "doc_id": 2,
         "tf": 1
-      }
-    ],
-    "understanding": [
+      },
       {
         "doc_id": 3,
         "tf": 1
@@ -6402,26 +5224,12 @@
     ],
     "upload": [
       {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      }
-    ],
-    "uploaded": [
-      {
         "doc_id": 0,
         "tf": 1
       },
       {
         "doc_id": 1,
-        "tf": 1
+        "tf": 4
       },
       {
         "doc_id": 2,
@@ -6432,19 +5240,35 @@
         "tf": 1
       },
       {
-        "doc_id": 5,
+        "doc_id": 4,
         "tf": 1
-      }
-    ],
-    "uploading": [
+      },
       {
-        "doc_id": 1,
-        "tf": 1
+        "doc_id": 5,
+        "tf": 2
       }
     ],
     "upstream": [
       {
         "doc_id": 13,
+        "tf": 1
+      }
+    ],
+    "use": [
+      {
+        "doc_id": 2,
+        "tf": 1
+      },
+      {
+        "doc_id": 8,
+        "tf": 1
+      },
+      {
+        "doc_id": 9,
+        "tf": 1
+      },
+      {
+        "doc_id": 12,
         "tf": 1
       }
     ],
@@ -6462,12 +5286,6 @@
     ],
     "user": [
       {
-        "doc_id": 11,
-        "tf": 1
-      }
-    ],
-    "users": [
-      {
         "doc_id": 0,
         "tf": 1
       },
@@ -6486,23 +5304,9 @@
       {
         "doc_id": 5,
         "tf": 2
-      }
-    ],
-    "uses": [
-      {
-        "doc_id": 2,
-        "tf": 1
       },
       {
-        "doc_id": 8,
-        "tf": 1
-      },
-      {
-        "doc_id": 9,
-        "tf": 1
-      },
-      {
-        "doc_id": 12,
+        "doc_id": 11,
         "tf": 1
       }
     ],
@@ -6544,13 +5348,13 @@
         "tf": 1
       }
     ],
-    "validated": [
+    "validat": [
       {
         "doc_id": 5,
         "tf": 1
       }
     ],
-    "validates": [
+    "validate": [
       {
         "doc_id": 1,
         "tf": 1
@@ -6582,15 +5386,15 @@
         "tf": 1
       }
     ],
-    "viewers": [
+    "view": [
       {
-        "doc_id": 0,
+        "doc_id": 10,
         "tf": 1
       }
     ],
-    "viewing": [
+    "viewer": [
       {
-        "doc_id": 10,
+        "doc_id": 0,
         "tf": 1
       }
     ],
@@ -6626,7 +5430,7 @@
         "tf": 3
       }
     ],
-    "visualizations": [
+    "visualization": [
       {
         "doc_id": 0,
         "tf": 1
@@ -6648,12 +5452,6 @@
         "tf": 1
       }
     ],
-    "was": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
     "web": [
       {
         "doc_id": 0,
@@ -6664,41 +5462,7 @@
         "tf": 1
       }
     ],
-    "weights": [
-      {
-        "doc_id": 3,
-        "tf": 1
-      }
-    ],
-    "were": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "when": [
-      {
-        "doc_id": 1,
-        "tf": 1
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 4,
-        "tf": 2
-      },
-      {
-        "doc_id": 14,
-        "tf": 1
-      }
-    ],
-    "where": [
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
+    "weight": [
       {
         "doc_id": 3,
         "tf": 1
@@ -6718,69 +5482,13 @@
         "tf": 1
       }
     ],
-    "which": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "while": [
-      {
-        "doc_id": 5,
-        "tf": 2
-      }
-    ],
-    "why": [
-      {
-        "doc_id": 4,
-        "tf": 1
-      }
-    ],
-    "will": [
-      {
-        "doc_id": 8,
-        "tf": 1
-      }
-    ],
     "window": [
-      {
-        "doc_id": 12,
-        "tf": 1
-      }
-    ],
-    "windows": [
       {
         "doc_id": 3,
         "tf": 1
-      }
-    ],
-    "with": [
-      {
-        "doc_id": 0,
-        "tf": 1
       },
       {
-        "doc_id": 1,
-        "tf": 2
-      },
-      {
-        "doc_id": 2,
-        "tf": 1
-      },
-      {
-        "doc_id": 5,
-        "tf": 1
-      },
-      {
-        "doc_id": 8,
+        "doc_id": 12,
         "tf": 1
       }
     ],
@@ -6799,13 +5507,7 @@
     "word": [
       {
         "doc_id": 8,
-        "tf": 1
-      }
-    ],
-    "words": [
-      {
-        "doc_id": 8,
-        "tf": 1
+        "tf": 2
       }
     ],
     "work": [

@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"pinchain/backend/internal/llm"
 	"pinchain/backend/internal/retrieval"
 )
 
@@ -31,8 +32,8 @@ func TestBuildIncludesLabelsAndLocation(t *testing.T) {
 	}
 
 	sys, usr := Build("What are the BM25 defaults?", results)
-	if !strings.Contains(sys, "bracketed numbers") {
-		t.Fatalf("expected citation instruction in system prompt, got %q", sys)
+	if !strings.Contains(sys, "bracketed numbers") || !strings.Contains(sys, "earlier conversation") {
+		t.Fatalf("expected citation & history rules in system prompt, got %q", sys)
 	}
 	if !strings.Contains(usr, "[1] (notes.txt)\nBM25 defaults: k1=1.2, b=0.75.") {
 		t.Fatalf("missing formatted [1] block in user prompt:\n%s", usr)
@@ -42,5 +43,36 @@ func TestBuildIncludesLabelsAndLocation(t *testing.T) {
 	}
 	if !strings.HasSuffix(usr, "Question: What are the BM25 defaults?") {
 		t.Fatalf("expected trailing question in user prompt:\n%s", usr)
+	}
+}
+
+func TestBuildWithHistoryDropsOldestFirst(t *testing.T) {
+	results := []retrieval.SearchResult{
+		{
+			Score: 2.0,
+			Chunk: retrieval.Chunk{ID: "notes.txt:0", DocName: "notes.txt", Content: "b is 0.75."},
+		},
+	}
+	oldest := strings.Repeat("x", 450)
+	recent := strings.Repeat("y", 450)
+	history := []llm.Message{
+		{Role: "user", Content: "OLDEST_" + oldest},
+		{Role: "assistant", Content: "RECENT_" + recent},
+		{Role: "user", Content: "LATEST_Q"},
+	}
+
+	_, usr := BuildWithHistory("what about b?", results, history)
+	if strings.Contains(usr, "OLDEST_") {
+		t.Fatalf("expected oldest history message to be dropped when exceeding 800 chars:\n%s", usr)
+	}
+	if !strings.Contains(usr, "RECENT_") || !strings.Contains(usr, "LATEST_Q") {
+		t.Fatalf("expected newer history messages to be retained:\n%s", usr)
+	}
+
+	ctxIdx := strings.Index(usr, "Context:")
+	histIdx := strings.Index(usr, "Earlier conversation")
+	qIdx := strings.Index(usr, "Question: what about b?")
+	if !(ctxIdx < histIdx && histIdx < qIdx) {
+		t.Fatalf("expected order Context < Earlier conversation < Question:\n%s", usr)
 	}
 }

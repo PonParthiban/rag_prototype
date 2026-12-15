@@ -9,6 +9,20 @@ const DEFAULT_INDEX_PATH: &str = "index.json";
 const DEFAULT_TOP_K: usize = 5;
 const DEFAULT_ADDR: &str = "127.0.0.1:8081";
 
+fn default_index_path() -> String {
+    env::var("PINCHAIN_INDEX_PATH")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| DEFAULT_INDEX_PATH.to_string())
+}
+
+fn default_addr() -> String {
+    env::var("PINCHAIN_RETRIEVAL_ADDR")
+        .ok()
+        .filter(|v| !v.trim().is_empty())
+        .unwrap_or_else(|| DEFAULT_ADDR.to_string())
+}
+
 #[tokio::main]
 async fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
@@ -21,9 +35,9 @@ async fn main() {
             let docs_dir = args.get(1).unwrap_or_else(|| print_usage_and_exit());
             let index_path = args
                 .get(2)
-                .map(String::as_str)
-                .unwrap_or(DEFAULT_INDEX_PATH);
-            run_ingest(Path::new(docs_dir), Path::new(index_path));
+                .cloned()
+                .unwrap_or_else(default_index_path);
+            run_ingest(Path::new(docs_dir), Path::new(&index_path));
         }
         "search" => {
             let (query, top_k, index_path) = parse_search_args(&args[1..]);
@@ -40,7 +54,7 @@ async fn main() {
 fn parse_search_args(args: &[String]) -> (String, usize, String) {
     let mut query: Option<String> = None;
     let mut top_k = DEFAULT_TOP_K;
-    let mut index_path = DEFAULT_INDEX_PATH.to_string();
+    let mut index_path = default_index_path();
     let mut i = 0;
 
     while i < args.len() {
@@ -73,8 +87,8 @@ fn parse_search_args(args: &[String]) -> (String, usize, String) {
 }
 
 fn parse_serve_args(args: &[String]) -> (String, String) {
-    let mut index_path = DEFAULT_INDEX_PATH.to_string();
-    let mut addr = DEFAULT_ADDR.to_string();
+    let mut index_path = default_index_path();
+    let mut addr = default_addr();
     let mut i = 0;
 
     while i < args.len() {

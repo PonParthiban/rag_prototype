@@ -3,6 +3,61 @@ import { fetchDocuments, streamAsk } from './api.js';
 import { MarkdownAnswer } from './markdown.jsx';
 
 const MAX_QUESTION_CHARS = 500;
+const CHAT_STORAGE_KEY = 'pinchain.chat.v1';
+const MAX_STORED_MESSAGES = 50;
+
+function isRefusalText(text) {
+  const lower = (text || '').toLowerCase();
+  return (
+    lower.includes('do not contain the answer') ||
+    lower.includes("don't contain the answer")
+  );
+}
+
+function loadStoredMessages() {
+  try {
+    const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.slice(-MAX_STORED_MESSAGES).map((m) => {
+      if (m.status === 'searching' || m.status === 'generating' || m.status === 'streaming') {
+        return { ...m, status: m.answer ? 'stopped' : 'error', error: m.answer ? '' : 'Interrupted' };
+      }
+      return m;
+    });
+  } catch {
+    return [];
+  }
+}
+
+function saveStoredMessages(messages) {
+  try {
+    const settled = messages.slice(-MAX_STORED_MESSAGES);
+    localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(settled));
+  } catch {
+    // Ignore storage quota or private-mode errors
+  }
+}
+
+function buildConversationHistory(messages, excludeId = null) {
+  const validTurns = messages.filter(
+    (m) =>
+      m.id !== excludeId &&
+      m.status === 'done' &&
+      Array.isArray(m.sources) &&
+      m.sources.length > 0 &&
+      m.answer &&
+      !isRefusalText(m.answer)
+  );
+  const recent = validTurns.slice(-2);
+  const history = [];
+  for (const turn of recent) {
+    history.push({ role: 'user', content: turn.question });
+    history.push({ role: 'assistant', content: turn.answer });
+  }
+  return history;
+}
 
 function buildExampleQuestions(documents) {
   const names = new Set(documents.map((d) => d.name));
@@ -43,7 +98,7 @@ function buildExampleQuestions(documents) {
 export default function App() {
   const [question, setQuestion] = useState('');
   const [topK, setTopK] = useState(4);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => loadStoredMessages());
   const [isStreaming, setIsStreaming] = useState(false);
 
   const [documents, setDocuments] = useState([]);
@@ -59,6 +114,10 @@ export default function App() {
   const bottomRef = useRef(null);
   const shouldAutoScrollRef = useRef(true);
   const highlightTimerRef = useRef(null);
+
+  useEffect(() => {
+    saveStoredMessages(messages);
+  }, [messages]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -105,6 +164,8 @@ export default function App() {
   async function runQuestion(userQuestion, retryTargetId = null) {
     if (isStreaming || !userQuestion) return;
 
+    const history = buildConversationHistory(messages, retryTargetId);
+
     setHighlightedSource(null);
     shouldAutoScrollRef.current = true;
     setIsStreaming(true);
@@ -115,6 +176,7 @@ export default function App() {
       question: userQuestion,
       answer: '',
       sources: [],
+      searchedFor: '',
       status: 'searching', // searching -> generating -> streaming -> done | stopped | error
       error: '',
     };
@@ -122,7 +184,7 @@ export default function App() {
     setMessages((prev) =>
       retryTargetId
         ? prev.map((m) => (m.id === retryTargetId ? initialEntry : m))
-        : [...prev, initialEntry]
+        : [...prev, initialEntry].slice(-MAX_STORED_MESSAGES)
     );
 
     const controller = new AbortController();
@@ -130,7 +192,7 @@ export default function App() {
 
     try {
       await streamAsk(
-        { question: userQuestion, topK, signal: controller.signal },
+        { question: userQuestion, topK, history, signal: controller.signal },
         {
           onSources: (sources) => {
             setMessages((prev) =>
@@ -142,6 +204,11 @@ export default function App() {
               })
             );
           },
+          onSearchedFor: (query) => {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === entryId ? { ...m, searchedFor: query } : m))
+            );
+          },
           onToken: (token) => {
             if (!token) return;
             setMessages((prev) =>
@@ -150,6 +217,11 @@ export default function App() {
                   ? { ...m, answer: m.answer + token, status: 'streaming' }
                   : m
               )
+            );
+          },
+          onCorrectedAnswer: (answer) => {
+            setMessages((prev) =>
+              prev.map((m) => (m.id === entryId ? { ...m, answer } : m))
             );
           },
           onDone: () => {
@@ -216,6 +288,11 @@ export default function App() {
     setMessages([]);
     setOpenSources({});
     setHighlightedSource(null);
+    try {
+      localStorage.removeItem(CHAT_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   function handleCopy(msgId, text) {
@@ -359,6 +436,10 @@ export default function App() {
                         streaming={msg.status === 'streaming'}
                         onCiteClick={(label) => jumpToSource(msg.id, label)}
                       />
+                    )}
+
+                    {msg.searchedFor && (
+                      <p className="searched-for">Searched for: {msg.searchedFor}</p>
                     )}
 
                     {msg.status === 'error' && (
